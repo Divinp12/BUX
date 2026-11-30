@@ -655,13 +655,30 @@ ln -s /mnt/etc/systemd/system/autologin.service \
 /mnt/etc/systemd/system/multi-user.target.wants/autologin.service;
 
 
-echo "adicionando serviço NetworkManager na inicialização";
+echo "adicionando serviço networkd na inicialização";
 ln -s /usr/lib/systemd/system/systemd-networkd.service \
-/mnt/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
+/mnt/etc/systemd/system/multi-user.target.wants/systemd-networkd.service;
+
+
+echo "adicionando serviço resolved na inicialização";
+ln -s /usr/lib/systemd/system/systemd-resolved.service \
+/mnt/etc/systemd/system/sysinit.target.wants/systemd-resolved.service
 
 
 echo "desativando serviços inuteis na inicialização do sistema";
 rm -rf /mnt/etc/systemd/system/*.wants/systemd-timesyncd.service;
+
+
+echo "adicionando arquivo de configuração ethernet";
+echo ”[Match]
+Name=en*
+[Network]
+DHCP=yes” > /mnt/etc/systemd/network/20-wired.network;
+
+
+echo "adicionando link simbolico do ethernet";
+ln -sf /mnt/run/systemd/resolve/stub-resolv.conf \
+/mnt/etc/resolv.conf;
 
 
 echo "removendo linhas que começam com jogo da velha e espaços vazios";
