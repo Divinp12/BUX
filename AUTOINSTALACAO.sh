@@ -635,6 +635,10 @@ ln -s /usr/lib/systemd/system/systemd-networkd.service \
 /mnt/etc/systemd/system/multi-user.target.wants/systemd-networkd.service;
 
 
+echo "criando diretorio /mnt/etc/systemd/system/sysinit.target.wants";
+mkdir -p /mnt/etc/systemd/system/sysinit.target.wants;
+
+
 echo "adicionando serviço resolved na inicialização";
 ln -s /usr/lib/systemd/system/systemd-resolved.service \
 /mnt/etc/systemd/system/sysinit.target.wants/systemd-resolved.service
@@ -645,14 +649,14 @@ rm -rf /mnt/etc/systemd/system/*.wants/systemd-timesyncd.service;
 
 
 echo "adicionando arquivo de configuração ethernet";
-echo ”[Match]
+echo "[Match]
 Name=en*
 [Network]
-DHCP=yes” > /mnt/etc/systemd/network/20-wired.network;
+DHCP=yes" > /mnt/etc/systemd/network/20-wired.network;
 
 
 echo "adicionando link simbolico do ethernet";
-ln -sf /mnt/run/systemd/resolve/stub-resolv.conf \
+ln -sf /run/systemd/resolve/stub-resolv.conf \
 /mnt/etc/resolv.conf;
 
 
