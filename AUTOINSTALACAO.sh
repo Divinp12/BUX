@@ -25,10 +25,8 @@ SigLevel=Never
 LocalFileSigLevel=Never
 RemoteFileSigLevel=Never
 NoExtract=usr/lib32/*
-NoExtract=usr/bin/mkfs.ext2/*
-NoExtract=usr/bin/mkfs.ext3/*
-NoExtract=usr/bin/fsck.ext2/*
-NoExtract=usr/bin/fsck.ext3/*
+NoExtract=usr/bin/mkfs.ext*/*
+NoExtract=usr/bin/fsck.ext*/*
 NoExtract=usr/share/clang-doc/*
 NoExtract=usr/share/help/*
 NoExtract=usr/share/licenses/*
@@ -54,7 +52,7 @@ Include=/etc/pacman.d/mirrorlist" > /etc/pacman.conf;
 
 
 echo "sincronizando repositorios e instalando git";
-pacman -Sy --needed --noconfirm git;
+pacman -Sy --needed --noconfirm git > /dev/null 2>&1;
 
 
 echo "formatando 1 disco rigido valido";
@@ -126,7 +124,6 @@ base \
 base-devel \
 gcc \
 glibc \
-networkmanager \
 sudo \
 git \
 make \
@@ -659,14 +656,12 @@ ln -s /mnt/etc/systemd/system/autologin.service \
 
 
 echo "adicionando serviço NetworkManager na inicialização";
-ln -s /usr/lib/systemd/system/NetworkManager.service \
-/mnt/etc/systemd/system/multi-user.target.wants/NetworkManager.service
+ln -s /usr/lib/systemd/system/systemd-networkd.service \
+/mnt/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
 
 
 echo "desativando serviços inuteis na inicialização do sistema";
-rm -rf /mnt/etc/systemd/system/*.wants/{NetworkManager-wait-online.service,\
-systemd-networkd.service,\
-systemd-timesyncd.service};
+rm -rf /mnt/etc/systemd/system/*.wants/systemd-timesyncd.service;
 
 
 echo "removendo linhas que começam com jogo da velha e espaços vazios";
