@@ -534,7 +534,6 @@ alias d=\"sudo pacman -Rsc\";
 alias a=\"yay -Syyu --noconfirm\";
 alias m=\"pacman -Q\";
 alias q=\"pacman -Q | wc -l\";
-alias w=\"nmtui\";
 sudo rm -rf /home/bux/.bash_history;
 sudo pacman -Scc --noconfirm;
 clear;
@@ -545,9 +544,6 @@ DESISTALAR PACOTES (d nome-do-pacote)
 ATUALIZAR PACOTES (a nome-do-pacote ou apenas a para todos)
 MOSTRA PACOTES INSTALADOS (m nome-do-pacote ou apenas m para todos)
 EXEMPLO: i firefox
-
-INFORMAÇÕES DE DRIVERS:
-CONECTAR A REDE WIFI COM OU SEM FIO (w)
 
 INFORMAÇÕES DO SWAY (INTERFACE GRAFICA):
 ABRIR/TROCAR TERMINAIS (TTY1, TTY2, TTY3, ...): CTRL + ALT + F1 ATÉ F12, POR PADRÃO O SWAY É EXECUTADO EM TTY1
@@ -584,7 +580,7 @@ makepkg -si --noconfirm && \\
 cd .. && \\
 sudo rm -rf yay && \\
 yay -Sy --noconfirm nano --answerclean All --answerdiff None --answeredit None --save && \\
-sudo sed -i \"45,\\\$d\" /home/bux/.bash_profile" > /mnt/home/bux/.bash_profile;
+sudo sed -i \"40,\\\$d\" /home/bux/.bash_profile" > /mnt/home/bux/.bash_profile;
 
 
 echo "criando diretorio /home/bux/.config";
