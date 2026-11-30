@@ -142,31 +142,10 @@ pixman \
 seatd \
 cairo \
 pango \
-libliftoff > /dev/null 2>&1;
-
-
-echo "escaneando hardware amd, sincronizando repositorios do pacman e instalando drivers amd";
-if lspci | grep -i amd > /dev/null 2>&1; then
-pacstrap /mnt --noconfirm vulkan-radeon > /dev/null 2>&1;
-else
-echo "Ñ ENCONTRADO";
-fi;
-
-
-echo "escaneando hardware intel, sincronizando repositorios do pacman e instalando drivers intel";
-if lspci | grep -i intel > /dev/null 2>&1; then
-pacstrap /mnt --noconfirm vulkan-intel > /dev/null 2>&1;
-else
-echo "Ñ ENCONTRADO";
-fi;
-
-
-echo "escaneando hardware nvidia, sincronizando repositorios do pacman e instalando drivers nvidia";
-if lspci | grep -i nvidia > /dev/null 2>&1; then
-pacstrap /mnt --noconfirm vulkan-nouveau > /dev/null 2>&1;
-else
-echo "Ñ ENCONTRADO";
-fi;
+libliftoff \
+$(lspci | grep -qi amd && echo vulkan-radeon || echo "Hardware AMD ñ encontrado" >&2) \
+$(lspci | grep -qi intel && echo vulkan-intel || echo "Hardware Intel ñ encontrado" >&2) \
+$(lspci | grep -qi nvidia && echo vulkan-nouveau || echo "Hardware Nvidia ñ encontrado" >&2) > /dev/null 2>&1;
 
 
 echo "adicionando pasta COMPILACAO no diretorio /mnt";
