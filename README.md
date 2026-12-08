@@ -28,7 +28,7 @@ ARMAZENAMENTO: 2 GB.
 
 TENHA UM PENDRIVE VAZIO FAT32 DE 2 GB.
 
-BAIXE A ISO: https://archlinux.c3sl.ufpr.br/iso/2026.08.01/archlinux-x86_64.iso
+BAIXE A ISO: https://archlinux.c3sl.ufpr.br/iso/2026.12.01/archlinux-x86_64.iso
 
 EXTRAIA OS ARQUIVOS DA ISO NO PENDRIVE.
 
@@ -88,7 +88,11 @@ ATUALIZAR PACOTES: a nome-do-pacote ou apenas "a" para todos
 
 MOSTRA PACOTES INSTALADOS: m nome-do-pacote ou apenas "m" para todos
 
-CONECTAR A REDE WIFI COM/SEM FIO: w
+----------------------COISAS REMOVIDAS E NÃO ADICIONADAS--------------------------------------------
+
+
+
+
 
 ----------------------PACOTES POPULARES (OPCIONAL)--------------------------------
 
