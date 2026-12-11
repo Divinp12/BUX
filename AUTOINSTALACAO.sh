@@ -458,6 +458,8 @@ arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODI
 -Drandomseed=false \
 -Dfirstboot=false \
 -Dhibernate=false \
+-Dkmod=disabled \
+-Dselinux=disabled \
 -Dnetworkd=true \
 -Dresolve=true;
 
