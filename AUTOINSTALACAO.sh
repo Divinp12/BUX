@@ -445,7 +445,12 @@ arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODI
 -Dimportd=disabled \
 -Dvmspawn=disabled \
 -Dnspawn=disabled \
+-Dmachined=false \
 -Dcoredump=false \
+-Dtests=false \
+-Dslow-tests=false \
+-Dfuzz-tests=false \
+-Dremote=disabled \
 -Dnetworkd=true \
 -Dresolve=true;
 
