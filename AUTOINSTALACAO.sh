@@ -456,6 +456,8 @@ arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODI
 -Dqrencode=disabled \
 -Daudit=disabled \
 -Drandomseed=false \
+-Dfirstboot=false \
+-Dhibernate=false \
 -Dnetworkd=true \
 -Dresolve=true;
 
@@ -466,6 +468,10 @@ arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SYSTEMD';
 
 echo "instalando systemd";
 arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SYSTEMD install';
+
+
+echo "excluindo diretorio /COMPILACAO";
+rm -rf /mnt/COMPILACAO;
 
 
 echo "adicionando diretorio /etc/ld.so.conf.d";
