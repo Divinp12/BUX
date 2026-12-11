@@ -118,57 +118,6 @@ timeout 0
 editor no" > /mnt/boot/loader/loader.conf
 
 
-echo "instalando pacotes do sistema";
-pacstrap /mnt --noconfirm \
-filesystem \
-libgcc \
-glibc \
-bash \
-coreutils \
-file \
-findutils \
-gawk \
-grep \
-procps-ng \
-sed \
-tar \
-gettext \
-pciutils \
-psmisc \
-shadow \
-util-linux \
-bzip2 \
-gzip \
-xz \
-pacman \
-iputils \
-iproute2 \
-base-devel \
-gcc \
-sudo \
-git \
-make \
-cmake \
-ninja \
-meson \
-mesa \
-wayland \
-wayland-protocols \
-libinput \
-pulseaudio \
-wget \
-bc \
-libxkbcommon \
-pixman \
-seatd \
-cairo \
-pango \
-libliftoff \
-$(lspci | grep -qi amd && echo vulkan-radeon || echo "Hardware AMD ñ encontrado" >&2) \
-$(lspci | grep -qi intel && echo vulkan-intel || echo "Hardware Intel ñ encontrado" >&2) \
-$(lspci | grep -qi nvidia && echo vulkan-nouveau || echo "Hardware Nvidia ñ encontrado" >&2) > /dev/null 2>&1;
-
-
 echo "adicionando pasta COMPILACAO no diretorio /mnt";
 mkdir -p /mnt/COMPILACAO;
 
@@ -351,6 +300,30 @@ git -C /mnt/usr/lib/firmware sparse-checkout set --no-cone '/*' \
 
 echo "baixando firmware";
 git -C /mnt/usr/lib/firmware checkout;
+
+
+echo "excluindo diretorio /COMPILACAO";
+rm -rf /mnt/COMPILACAO;
+
+
+echo "adicionando pasta COMPILACAO no diretorio /mnt";
+mkdir -p /mnt/COMPILACAO/BUSYBOX;
+
+
+echo "baixando repositorio do wlroots";
+wget -P /mnt/COMPILACAO/BUSYBOX https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
+
+
+echo "adicionando configuracao do wlroots";
+tar -xjf busybox-1.37.0.tar.bz2
+
+
+echo "compilando wlroots";
+make defconfig
+
+
+echo "instalando wlroots";
+make -j$(nproc)
 
 
 echo "excluindo diretorio /COMPILACAO";
