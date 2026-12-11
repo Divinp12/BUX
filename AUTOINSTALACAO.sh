@@ -422,6 +422,42 @@ echo "instalando wlroots";
 arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SWAY install';
 
 
+echo "excluindo diretorio /COMPILACAO";
+rm -rf /mnt/COMPILACAO;
+
+
+echo "adicionando pasta COMPILACAO no diretorio /mnt";
+mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-SYSTEMD,BUILD-SYSTEMD};
+
+
+echo "baixando repositorio do systemd";
+git clone https://github.com/systemd/systemd.git /mnt/COMPILACAO/CODIGOFONTE-SYSTEMD;
+
+
+echo "adicionando configuracao do systemd";
+arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODIGOFONTE-SYSTEMD \
+--prefix=/usr \
+--buildtype=release \
+-Dmode=release \
+-Dman=disabled \
+-Dhtml=disabled \
+-Dtranslations=false \
+-Dimportd=disabled \
+-Dvmspawn=disabled \
+-Dnspawn=disabled \
+-Dcoredump=false \
+-Dnetworkd=true \
+-Dresolve=true;
+
+
+echo "compilando systemd";
+arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SYSTEMD';
+
+
+echo "instalando systemd";
+arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SYSTEMD install';
+
+
 echo "adicionando diretorio /etc/ld.so.conf.d";
 mkdir -p /etc/ld.so.conf.d;
 
