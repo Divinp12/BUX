@@ -118,12 +118,41 @@ timeout 0
 editor no" > /mnt/boot/loader/loader.conf
 
 
+
+ # very very base
+  'filesystem' 'libgcc' 'glibc' 'bash'
+
+  # POSIX tools
+  'coreutils' 'file' 'findutils' 'gawk' 'grep' 'procps-ng' 'sed' 'tar'
+
+  # standard linux toolset
+  'gettext' 'pciutils' 'psmisc' 'shadow' 'util-linux' 'bzip2' 'gzip' 'xz'
+
+  # distro defined requirements
+  'licenses' 'pacman' 'archlinux-keyring' 'systemd' 'systemd-sysvcompat'
+
+  # networking, ping, etc
+  'iputils' 'iproute2'
+
+
+
 echo "instalando pacotes do sistema";
 pacstrap /mnt --noconfirm \
-base \
+filesystem
+libgcc
+glibc
+bash
+coreutils
+file
+findutils
+gawk
+grep
+procps-ng
+sed
+tar
+
 base-devel \
 gcc \
-glibc \
 sudo \
 git \
 make \
