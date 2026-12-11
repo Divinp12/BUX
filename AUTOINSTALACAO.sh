@@ -315,15 +315,19 @@ wget -P /mnt/COMPILACAO/BUSYBOX https://busybox.net/downloads/busybox-1.38.0.tar
 
 
 echo "adicionando configuracao do wlroots";
-tar -xjf busybox-1.37.0.tar.bz2
+tar -xjf busybox-1.37.0.tar.bz2;
 
 
 echo "compilando wlroots";
-make defconfig
+make defconfig;
 
 
 echo "instalando wlroots";
-make -j$(nproc)
+make -j$(nproc);
+
+
+# instalando busybox
+make CONFIG_PREFIX=/usr/local/busybox install;
 
 
 echo "excluindo diretorio /COMPILACAO";
