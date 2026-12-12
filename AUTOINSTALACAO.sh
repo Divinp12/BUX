@@ -3,58 +3,6 @@ set -e
 trap 'echo "FALHOU no comando: $BASH_COMMAND"' ERR
 clear;
 
-
-echo "encerrando processos desnecessarios";
-systemctl stop sshd systemd-timesyncd;
-
-
-echo "removendo o diretorio /var/cache/pacman/pkg";
-rm -rf /var/cache/pacman/pkg/*;
-
-
-echo "adicionando espelho brasileiro";
-echo "Server=https://archlinux.c3sl.ufpr.br/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist;
-
-
-echo "sobscrevendo arquivo pacman.conf";
-echo "[options]
-Architecture=auto
-CheckSpace
-ParallelDownloads=1
-SigLevel=Never
-LocalFileSigLevel=Never
-RemoteFileSigLevel=Never
-NoExtract=usr/lib32/*
-NoExtract=usr/bin/mkfs.ext*/*
-NoExtract=usr/bin/fsck.ext*/*
-NoExtract=usr/share/clang-doc/*
-NoExtract=usr/share/help/*
-NoExtract=usr/share/licenses/*
-NoExtract=usr/share/pixmaps/*
-NoExtract=usr/share/man/*
-NoExtract=usr/share/doc/*
-NoExtract=usr/share/info/*
-NoExtract=usr/share/locale/*
-NoExtract=usr/share/gtk-doc/*
-NoExtract=usr/share/backgrounds/*
-NoExtract=usr/share/metainfo/*
-NoExtract=usr/share/bash-completion/*
-NoExtract=usr/share/fish/*
-NoExtract=usr/share/zsh/*
-NoExtract=usr/share/icons/*
-NoExtract=usr/lib/debug/*
-NoExtract=usr/lib/modules/*
-NoExtract=usr/lib/firmware/*
-[core]
-Include=/etc/pacman.d/mirrorlist
-[extra]
-Include=/etc/pacman.d/mirrorlist" > /etc/pacman.conf;
-
-
-echo "sincronizando repositorios e instalando git";
-pacman -Sy --needed --noconfirm git > /dev/null 2>&1;
-
-
 echo "formatando 1 disco rigido valido";
 if wipefs -a /dev/nvme0n1 > /dev/null 2>&1; then
 DISC="/dev/nvme0n1"
@@ -81,7 +29,6 @@ mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpf
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,size=100% tmpfs /mnt/var/log && \
 mount --mkdir -t tmpfs -o rw,nosuid,nodev,noexec,noatime,mode=0755,size=100% tmpfs /mnt/var/lib/systemd/coredump && \
 mount --mkdir -t tmpfs -o rw,nosuid,nodev,noexec,noatime,mode=0755,size=100% tmpfs /mnt/var/lib/systemd/catalog && \
-mount --mkdir -t tmpfs -o rw,nosuid,nodev,noexec,noatime,mode=0755,size=100% tmpfs /mnt/var/lib/pacman/sync && \
 mount --mkdir "$BOOT" /mnt/boot > /dev/null 2>&1 && \
 mkdir -p /mnt/etc && \
 echo "PARTUUID=$(blkid -s PARTUUID -o value "$BOOT") /boot/EFI vfat rw,noatime,iocharset=ascii 0 2
@@ -93,7 +40,6 @@ tmpfs /var/tmp tmpfs defaults,nosuid,nodev,noatime,mode=1777,size=100% 0 0
 tmpfs /var/log tmpfs defaults,nosuid,nodev,noatime,size=100% 0 0
 tmpfs /var/lib/systemd/coredump tmpfs rw,nosuid,nodev,noexec,noatime,mode=0755,size=100% 0 0
 tmpfs /var/lib/systemd/catalog tmpfs rw,nosuid,nodev,noexec,noatime,mode=0755,size=100% 0 0
-tmpfs /var/lib/pacman/sync tmpfs rw,nosuid,nodev,noexec,noatime,mode=0755,size=100% 0 0
 tmpfs /home/bux/.cache tmpfs defaults,nosuid,nodev,noatime,uid=1000,gid=1000,mode=700,size=100% 0 0" > /mnt/etc/fstab && \
 mount -a -v;
 
@@ -204,7 +150,7 @@ echo "configurando modulos do kernel";
 --set-str FAT_DEFAULT_IOCHARSET ascii \
 -e EFI -e EFI_STUB -e EFIVAR_FS -e FB -e FB_EFI -e FB_DEVICE -e FRAMEBUFFER_CONSOLE \
 -e DRM -e DRM_KMS_HELPER -e DRM_FBDEV_EMULATION -e DRM_CLIENT_DEFAULT_FBDEV \
--e DRM_I915 -e DRM_XE -e DRM_AMDGPU -e DRM_AMD_DC -e DRM_NOUVEAU -e EXTRA_FIRMWARE --set-str EXTRA_FIRMWARE_DIR "/usr/lib/firmware" \
+-e DRM_I915 -e DRM_XE -e DRM_AMDGPU -e DRM_AMD_DC -e DRM_NOUVEAU -e EXTRA_FIRMWARE --set-str EXTRA_FIRMWARE_DIR "/FIRMWARE" \
 -e INPUT -e INPUT_EVDEV -e INPUT_KEYBOARD -e KEYBOARD_ATKBD -e INPUT_MOUSE -e MOUSE_PS2 \
 -e SERIO -e SERIO_I8042 -e INPUT_MISC -e INPUT_UINPUT \
 -e HID_SUPPORT -e HID -e HID_GENERIC -e USB_HID -e HIDRAW \
@@ -216,6 +162,7 @@ echo "configurando modulos do kernel";
 -e USB_NET_DRIVERS -e USB_USBNET -e USB_NET_CDCETHER -e USB_NET_CDC_NCM -e USB_NET_RNDIS_HOST \
 -d NEW_LEDS -d LEDS_CLASS -d LEDS_TRIGGERS -d RFKILL_LEDS -d SND_HDA_GENERIC_LEDS -d SND_CTL_LED -d INPUT_LEDS \
 -e ZSTD_COMPRESS -e ZSTD_DECOMPRESS;
+
 
 echo "configurando dependencias linux";
 arch-chroot /mnt bash -c 'make -C /COMPILACAO olddefconfig -j$(nproc) > /dev/null 2>&1';
@@ -234,15 +181,15 @@ rm -rf /mnt/COMPILACAO;
 
 
 echo "criando diretorio /usr/lib/firmware";
-mkdir -p /mnt/usr/lib/firmware;
+mkdir -p /mnt/FIRMWARE;
 
 
 echo "baixando informacoes do repositorio de firmware";
-git clone --filter=blob:none --no-checkout --depth=1 https://gitlab.com/kernel-firmware/linux-firmware.git /mnt/usr/lib/firmware;
+git clone --filter=blob:none --no-checkout --depth=1 https://gitlab.com/kernel-firmware/linux-firmware.git /mnt/FIRMWARE;
 
 
 echo "configurando diretorios de firmware";
-git -C /mnt/usr/lib/firmware sparse-checkout set --no-cone '/*' \
+git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
 '!/ath3k-1.fw' \
 '!/ath6k' \
 '!/ath9k_htc' \
@@ -299,7 +246,7 @@ git -C /mnt/usr/lib/firmware sparse-checkout set --no-cone '/*' \
 
 
 echo "baixando firmware";
-git -C /mnt/usr/lib/firmware checkout;
+git -C /mnt/FIRMWARE checkout;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -310,24 +257,28 @@ echo "adicionando pasta COMPILACAO no diretorio /mnt";
 mkdir -p /mnt/COMPILACAO/BUSYBOX;
 
 
-echo "baixando repositorio do wlroots";
+echo "baixando busybox";
 wget -P /mnt/COMPILACAO/BUSYBOX https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
 
 
-echo "adicionando configuracao do wlroots";
-tar -xjf busybox-1.37.0.tar.bz2;
+echo "configurando busybox";
+tar -xjf /mnt/COMPILACAO/BUSYBOX/busybox-1.37.0.tar.bz2 -C /mnt/COMPILACAO/BUSYBOX;
 
 
-echo "compilando wlroots";
-make defconfig;
+echo "configurando busybox";
+make -C /mnt/COMPILACAO/BUSYBOX defconfig -j$(nproc);
 
 
-echo "instalando wlroots";
-make -j$(nproc);
+echo "configurando busybox";
+make -C /mnt/COMPILACAO/BUSYBOX oldconfig -j$(nproc);
 
 
-# instalando busybox
-make CONFIG_PREFIX=/usr/local/busybox install;
+echo "compilando busybox";
+make -C /mnt/COMPILACAO/BUSYBOX -j$(nproc);
+
+
+echo "instalando busybox";
+make CC=/mnt/usr/bin/musl-gcc HOSTCC=cc LDFLAGS=--static CONFIG_PREFIX=/mnt install -j$(nproc);
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -469,22 +420,8 @@ echo "excluindo diretorio /COMPILACAO";
 rm -rf /mnt/COMPILACAO;
 
 
-echo "adicionando espelho brasileiro";
-cp -a /etc/pacman.d/mirrorlist /mnt/etc/pacman.d/mirrorlist;
-
-
-echo "sobscrevendo arquivo pacman.conf";
-cp -a /etc/pacman.conf /mnt/etc/pacman.conf;
-
-
 echo "criando pasta systemd no diretorio /mnt/etc";
 mkdir -p /mnt/etc/systemd;
-
-
-echo "desativando geração de arquivos em /var/lib/systemd/coredump";
-echo "[Coredump]
-Storage=none
-ProcessSizeMax=0" > /mnt/etc/systemd/coredump.conf;
 
 
 echo "desativando armazenamento de logs";
@@ -560,13 +497,7 @@ unset HISTFILE;
 if [ \"\$(tty)\" = \"/dev/tty1\" ]; then
 LD_LIBRARY_PATH=/usr/local/lib exec sway > /dev/null 2>&1
 fi;
-alias i=\"yay -Sy --noconfirm\";
-alias d=\"sudo pacman -Rsc\";
-alias a=\"yay -Syyu --noconfirm\";
-alias m=\"pacman -Q\";
-alias q=\"pacman -Q | wc -l\";
 sudo rm -rf /home/bux/.bash_history;
-sudo pacman -Scc --noconfirm;
 clear;
 echo \"
 INFORMAÇÕES DE PACOTES:
@@ -593,25 +524,7 @@ EXEMPLO DE ATALHO PARA ABRIR FIREFOX:
 bindsym \$mod+f firefox
 AO RECARREGAR COM SUPER + X E EXECUTAR SUPER + F,
 IRÁ ABRIR O FIREFOX CASO ESTEJA INSTADO NO SISTEMA.
-\";
-clear && \\
-echo \"POR FAVOR ESTEJA CONECTADO A INTERNET E AGUARDE 10 SEGUNDOS,
-CASO NAO ESTEJA, CANCELE ESSA INSTALACAO COM CTRL + C
-E EXECUTE O COMANDO w\" && \\
-sudo sleep 11 && \\
-export GOFLAGS="-buildvcs=false" && \\
-cd /home/bux/ && \\
-sudo pacman -Sy && \
-sudo rm -rf /home/bux/yay;
-sudo git clone https://aur.archlinux.org/yay.git && \\
-sudo chmod 777 yay && \\
-cd yay && \\
-sudo pacman -Sy --noconfirm go && \\
-makepkg -si --noconfirm && \\
-cd .. && \\
-sudo rm -rf yay && \\
-yay -Sy --noconfirm nano --answerclean All --answerdiff None --answeredit None --save && \\
-sudo sed -i \"41,\\\$d\" /home/bux/.bash_profile" > /mnt/home/bux/.bash_profile;
+\" > /mnt/home/bux/.bash_profile;
 
 
 echo "criando diretorio /home/bux/.config";
