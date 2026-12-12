@@ -72,16 +72,16 @@ timeout 0
 editor no" > /mnt/boot/loader/loader.conf
 
 
-echo "adicionando pasta COMPILACAO no diretorio /mnt";
-mkdir -p /mnt/COMPILACAO;
+echo "adicionando diretorio /C";
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 
 
 echo "baixando informacoes do repositorio codigo fonte do linux";
-git clone --filter=blob:none --no-checkout --depth=1 https://github.com/torvalds/linux /mnt/COMPILACAO;
+git clone --filter=blob:none --no-checkout --depth=1 https://github.com/torvalds/linux /C;
 
 
 echo "configurando diretorios do kernel linux";
-git -C /mnt/COMPILACAO sparse-checkout set --no-cone '/*' \
+git -C /C sparse-checkout set --no-cone '/*' \
 '!/Documentation/*/' \
 '!/arch/*/' '/arch/x86/' '/arch/**/Kconfig*' \
 '!/tools/testing/**/*.[ch]' \
@@ -113,27 +113,27 @@ git -C /mnt/COMPILACAO sparse-checkout set --no-cone '/*' \
 
 
 echo "baixando codigo fonte do linux";
-git -C /mnt/COMPILACAO checkout;
+git -C /C checkout;
 
 
 echo "adicionando diretorio /mnt/COMPILACAO/arch/um/scripts";
-mkdir -p /mnt/COMPILACAO/arch/um/scripts;
+mkdir -p /C/arch/um/scripts;
 
 
 echo "criando arquivo Makefile.rules vazio";
-touch /mnt/COMPILACAO/arch/um/scripts/Makefile.rules;
+touch /C/arch/um/scripts/Makefile.rules;
 
 
 echo "alterando limite de TTYs abertos para 6";
-sed -i "/#define MAX_NR_CONSOLES/s/\(MAX_NR_CONSOLES[[:space:]]\+\)[0-9]\+/\16/" /mnt/COMPILACAO/include/uapi/linux/vt.h;
+sed -i "/#define MAX_NR_CONSOLES/s/\(MAX_NR_CONSOLES[[:space:]]\+\)[0-9]\+/\16/" /C/include/uapi/linux/vt.h;
 
 
 echo "aplicando configuracao minima de kernel";
-make -C /COMPILACAO tinyconfig > /dev/null 2>&1;
+make -C /C tinyconfig > /dev/null 2>&1;
 
 
 echo "configurando modulos do kernel";
-/mnt/COMPILACAO/scripts/config --file /mnt/COMPILACAO/.config \
+/C/scripts/config --file /C/.config \
 -e EXPERT -e 64BIT -e SMP -e SCHED_SMT -e SCHED_MC -e X86_X2APIC -e MTRR -e X86_PAT \
 -e HIGH_RES_TIMERS -e NO_HZ_IDLE -e HZ_250 -e CC_OPTIMIZE_FOR_PERFORMANCE \
 -d MODULES -d SLUB_TINY -d BLK_DEV_INITRD --set-val NR_CPUS 32 \
@@ -173,19 +173,19 @@ echo "configurando modulos do kernel";
 
 
 echo "configurando dependencias linux";
-make -C /COMPILACAO olddefconfig > /dev/null 2>&1;
+make -C /C olddefconfig > /dev/null 2>&1;
 
 
 echo "compilando linux";
-make -C /COMPILACAO;
+make -C /C;
 
 
 echo "copiando linux pro diretorio /boot";
-cp /mnt/COMPILACAO/arch/x86/boot/bzImage /mnt/boot/vmlinuz-bux;
+cp /C/arch/x86/boot/bzImage /mnt/boot/vmlinuz-bux;
 
 
 echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
+rm -rf /C/*;
 
 
 echo "criando diretorio /usr/lib/firmware";
@@ -257,54 +257,46 @@ echo "baixando firmware";
 git -C /mnt/FIRMWARE checkout;
 
 
-echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
 
+wget -P /C https://musl.libc.org/releases/musl-1.2.6.tar.gz;
+tar -xf /C/musl-1.2.6.tar.gz -C /C;
+/C/configure --prefix=/usr --disable-shared;
+make -C /C;
+make -C /C DESTDIR=/mnt install;
 
-
-
-wget -P /mnt/COMPILACAO https://musl.libc.org/releases/musl-1.2.6.tar.gz;
-tar -xf /mnt/COMPILACAO/musl-1.2.6.tar.gz -C /mnt/COMPILACAO;
-/mnt/COMPILACAO/configure --prefix=/usr --disable-shared;
-make -C /mnt/COMPILACAO;
-make -C /mnt/COMPILACAO DESTDIR=/mnt install;
 
 
 echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
+rm -rf /C/*;
 
-mkdir -p /mnt/COMPILACAO;
-git clone --depth 1 https://github.com/tinycc/tinycc /mnt/COMPILACAO;
-/mnt/COMPILACAO/configure --prefix=/usr --config-musl --cc='/mnt/usr/bin/musl-gcc -static'
-make -C /mnt/COMPILACAO DESTDIR=/mnt install;
+
+git clone --depth 1 https://github.com/tinycc/tinycc /C;
+/C/configure --prefix=/usr --config-musl --cc='/mnt/usr/bin/musl-gcc -static'
+make -C /C DESTDIR=/mnt install;
 
 
 echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
-
-
-echo "adicionando pasta COMPILACAO no diretorio /mnt";
-mkdir -p /mnt/COMPILACAO/BUSYBOX;
+rm -rf /C/*;
 
 
 echo "baixando busybox";
-wget -P /mnt/COMPILACAO/BUSYBOX https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
+wget -P /C https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
 
 
 echo "configurando busybox";
-tar -xjf /mnt/COMPILACAO/BUSYBOX/busybox-1.37.0.tar.bz2 -C /mnt/COMPILACAO/BUSYBOX;
+tar -xjf /C/busybox-1.37.0.tar.bz2 -C /C;
 
 
 echo "configurando busybox";
-make -C /mnt/COMPILACAO/BUSYBOX defconfig;
+make -C /C defconfig;
 
 
 echo "configurando busybox";
-make -C /mnt/COMPILACAO/BUSYBOX oldconfig;
+make -C /C oldconfig;
 
 
 echo "compilando busybox";
-make -C /mnt/COMPILACAO/BUSYBOX;
+make -C /C;
 
 
 echo "instalando busybox";
@@ -312,89 +304,89 @@ make CC=/mnt/usr/bin/musl-gcc HOSTCC=cc LDFLAGS=--static CONFIG_PREFIX=/mnt inst
 
 
 echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
+rm -rf /C/*;
 
 
-echo "adicionando pasta COMPILACAO no diretorio /mnt";
-mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
+#echo "adicionando pasta COMPILACAO no diretorio /mnt";
+#mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 
 
-echo "baixando repositorio do wlroots";
-git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /mnt/COMPILACAO/CODIGOFONTE-WLROOTS;
+#echo "baixando repositorio do wlroots";
+#git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /mnt/COMPILACAO/CODIGOFONTE-WLROOTS;
 
 
-echo "adicionando configuracao do wlroots";
-meson setup /COMPILACAO/BUILD-WLROOTS /COMPILACAO/CODIGOFONTE-WLROOTS \
---prefix=/usr/local \
---buildtype=release \
--Dexamples=false \
--Dxwayland=disabled \
--Dxcb-errors=disabled \
--Drenderers=gles2 \
--Dbackends=drm,libinput \
--Dallocators=gbm \
--Dsession=enabled \
--Dlibliftoff=enabled;
+#echo "adicionando configuracao do wlroots";
+#meson setup /COMPILACAO/BUILD-WLROOTS /COMPILACAO/CODIGOFONTE-WLROOTS \
+#--prefix=/usr/local \
+#--buildtype=release \
+#-Dexamples=false \
+#-Dxwayland=disabled \
+#-Dxcb-errors=disabled \
+#-Drenderers=gles2 \
+#-Dbackends=drm,libinput \
+#-Dallocators=gbm \
+#-Dsession=enabled \
+#-Dlibliftoff=enabled;
 
 
-echo "compilando wlroots";
-ninja -C /COMPILACAO/BUILD-WLROOTS;
+#echo "compilando wlroots";
+#ninja -C /COMPILACAO/BUILD-WLROOTS;
 
 
-echo "instalando wlroots";
-ninja -C /COMPILACAO/BUILD-WLROOTS install;
+#echo "instalando wlroots";
+#ninja -C /COMPILACAO/BUILD-WLROOTS install;
 
 
-echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
+#echo "excluindo diretorio /COMPILACAO";
+#rm -rf /mnt/COMPILACAO;
 
 
-echo "adicionando pasta COMPILACAO no diretorio /mnt";
-mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-SWAY,BUILD-SWAY};
+#echo "adicionando pasta COMPILACAO no diretorio /mnt";
+#mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-SWAY,BUILD-SWAY};
 
 
-echo "baixando repositorio do sway";
-git clone https://github.com/swaywm/sway.git /mnt/COMPILACAO/CODIGOFONTE-SWAY;
+#echo "baixando repositorio do sway";
+#git clone https://github.com/swaywm/sway.git /mnt/COMPILACAO/CODIGOFONTE-SWAY;
 
 
-echo "adicionando configuracao do sway";
-PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
-meson setup /COMPILACAO/BUILD-SWAY /COMPILACAO/CODIGOFONTE-SWAY \
---prefix=/usr/local \
---buildtype=release \
--Dswaybar=false \
--Dswaynag=false \
--Dtray=disabled \
--Dgdk-pixbuf=disabled \
--Dman-pages=disabled \
--Dbash-completions=false \
--Dzsh-completions=false \
--Dfish-completions=false;
+#echo "adicionando configuracao do sway";
+#PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
+#meson setup /COMPILACAO/BUILD-SWAY /COMPILACAO/CODIGOFONTE-SWAY \
+#--prefix=/usr/local \
+#--buildtype=release \
+#-Dswaybar=false \
+#-Dswaynag=false \
+#-Dtray=disabled \
+#-Dgdk-pixbuf=disabled \
+#-Dman-pages=disabled \
+#-Dbash-completions=false \
+#-Dzsh-completions=false \
+#-Dfish-completions=false;
 
 
-echo "compilando wlroots";
-ninja -C /COMPILACAO/BUILD-SWAY;
+#echo "compilando wlroots";
+#ninja -C /COMPILACAO/BUILD-SWAY;
 
 
-echo "instalando wlroots";
-ninja -C /COMPILACAO/BUILD-SWAY install;
+#echo "instalando wlroots";
+#ninja -C /COMPILACAO/BUILD-SWAY install;
 
 
-echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
+#echo "excluindo diretorio /COMPILACAO";
+#rm -rf /mnt/COMPILACAO;
 
 
-echo "adicionando pasta COMPILACAO no diretorio /mnt";
-mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-SYSTEMD,BUILD-SYSTEMD};
+#echo "adicionando pasta COMPILACAO no diretorio /mnt";
+#mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-SYSTEMD,BUILD-SYSTEMD};
 
 
 echo "baixando repositorio do systemd";
-git clone https://github.com/systemd/systemd.git /mnt/COMPILACAO/CODIGOFONTE-SYSTEMD;
+git clone https://github.com/systemd/systemd.git /C/CODIGOFONTE-SYSTEMD;
 
 
 echo "adicionando configuracao do systemd";
-meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODIGOFONTE-SYSTEMD \
---prefix=/usr \
+meson setup /C/BUILD-SYSTEMD /C/CODIGOFONTE-SYSTEMD \
+--prefix=/mnt/usr \
 --buildtype=release \
 -Dmode=release \
 -Dman=disabled \
@@ -423,31 +415,31 @@ meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODIGOFONTE-SYSTEMD \
 
 
 echo "compilando systemd";
-ninja -C /COMPILACAO/BUILD-SYSTEMD;
+ninja -C /C/BUILD-SYSTEMD;
 
 
 echo "instalando systemd";
-ninja -C /COMPILACAO/BUILD-SYSTEMD install;
+ninja -C /C/BUILD-SYSTEMD install;
 
 
 echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
+rm -rf /C;
 
 
-echo "adicionando diretorio /etc/ld.so.conf.d";
-mkdir -p /etc/ld.so.conf.d;
+#echo "adicionando diretorio /etc/ld.so.conf.d";
+#mkdir -p /etc/ld.so.conf.d;
 
 
-echo "adicionando arquivo local.conf em /etc/ld.so.conf.d";
-echo "/usr/local/lib" > /etc/ld.so.conf.d/local.conf;
+#echo "adicionando arquivo local.conf em /etc/ld.so.conf.d";
+#echo "/usr/local/lib" > /etc/ld.so.conf.d/local.conf;
 
 
-echo "atualizando linker";
-ldconfig;
+#echo "atualizando linker";
+#ldconfig;
 
 
 echo "excluindo diretorio /COMPILACAO";
-rm -rf /mnt/COMPILACAO;
+rm -rf /C/*;
 
 
 echo "criando pasta systemd no diretorio /mnt/etc";
@@ -672,18 +664,6 @@ ts.conf,\
 fstab} || true;
 
 
-echo "deletando diretorios tmpfs";
-rm -rf /mnt/home/bux/.cache || true
-
-
-echo "desmontando diretorios tmpfs";
-umount -R /mnt/home/bux/.cache || true;
-
-
-echo "deletando diretorios tmpfs novamente";
-rm -rf /mnt/home/bux/.cache || true
-
-
 echo "gravando dados da memoria no disco";
 sync > /dev/null 2>&1;
 
@@ -693,4 +673,4 @@ umount -R /mnt || true;
 
 
 echo "reiniciando forcadamente";
-reboot;
+#reboot;
