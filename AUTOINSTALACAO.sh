@@ -52,8 +52,8 @@ tmpfs /home/bux/.cache tmpfs defaults,nosuid,nodev,noatime,uid=1000,gid=1000,mod
 mount -a -v;
 
 
-echo "configurando systemd-boot";
-bootctl --esp-path=/mnt/boot install > /dev/null 2>&1;
+#echo "configurando systemd-boot";
+#bootctl --esp-path=/mnt/boot install > /dev/null 2>&1;
 
 
 echo "adicionando diretorio /mnt/boot/EFI/loader/entries";
