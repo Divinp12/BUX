@@ -2,6 +2,11 @@
 set -e
 trap 'echo "FALHOU no comando: $BASH_COMMAND"' ERR
 clear;
+export HISTSIZE=0;
+export HISTFILESIZE=0;
+unset HISTFILE;
+export MAKEFLAGS="-j$(nproc)"
+
 
 echo "formatando 1 disco rigido valido";
 if wipefs -a /dev/nvme0n1 > /dev/null 2>&1; then
@@ -121,7 +126,7 @@ sed -i "/#define MAX_NR_CONSOLES/s/\(MAX_NR_CONSOLES[[:space:]]\+\)[0-9]\+/\16/"
 
 
 echo "aplicando configuracao minima de kernel";
-arch-chroot /mnt bash -c 'make -C /COMPILACAO tinyconfig > /dev/null 2>&1';
+make -C /COMPILACAO tinyconfig > /dev/null 2>&1;
 
 
 echo "configurando modulos do kernel";
@@ -165,11 +170,11 @@ echo "configurando modulos do kernel";
 
 
 echo "configurando dependencias linux";
-arch-chroot /mnt bash -c 'make -C /COMPILACAO olddefconfig -j$(nproc) > /dev/null 2>&1';
+make -C /COMPILACAO olddefconfig > /dev/null 2>&1;
 
 
 echo "compilando linux";
-arch-chroot /mnt bash -c 'make -C /COMPILACAO -j$(nproc)';
+make -C /COMPILACAO;
 
 
 echo "copiando linux pro diretorio /boot";
@@ -258,8 +263,8 @@ rm -rf /mnt/COMPILACAO;
 wget -P /mnt/COMPILACAO https://musl.libc.org/releases/musl-1.2.6.tar.gz;
 tar -xf /mnt/COMPILACAO/musl-1.2.6.tar.gz -C /mnt/COMPILACAO;
 /mnt/COMPILACAO/configure --prefix=/usr --disable-shared;
-make -C /mnt/COMPILACAO -j$(nproc);
-make -C /mnt/COMPILACAO DESTDIR=/mnt install -j$(nproc);
+make -C /mnt/COMPILACAO;
+make -C /mnt/COMPILACAO DESTDIR=/mnt install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -268,7 +273,7 @@ rm -rf /mnt/COMPILACAO;
 mkdir -p /mnt/COMPILACAO;
 git clone --depth 1 https://github.com/tinycc/tinycc /mnt/COMPILACAO;
 /mnt/COMPILACAO/configure --prefix=/usr --config-musl --cc='/mnt/usr/bin/musl-gcc -static'
-make -C /mnt/COMPILACAO DESTDIR=/mnt install -j$(nproc);
+make -C /mnt/COMPILACAO DESTDIR=/mnt install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -288,19 +293,19 @@ tar -xjf /mnt/COMPILACAO/BUSYBOX/busybox-1.37.0.tar.bz2 -C /mnt/COMPILACAO/BUSYB
 
 
 echo "configurando busybox";
-make -C /mnt/COMPILACAO/BUSYBOX defconfig -j$(nproc);
+make -C /mnt/COMPILACAO/BUSYBOX defconfig;
 
 
 echo "configurando busybox";
-make -C /mnt/COMPILACAO/BUSYBOX oldconfig -j$(nproc);
+make -C /mnt/COMPILACAO/BUSYBOX oldconfig;
 
 
 echo "compilando busybox";
-make -C /mnt/COMPILACAO/BUSYBOX -j$(nproc);
+make -C /mnt/COMPILACAO/BUSYBOX;
 
 
 echo "instalando busybox";
-make CC=/mnt/usr/bin/musl-gcc HOSTCC=cc LDFLAGS=--static CONFIG_PREFIX=/mnt install -j$(nproc);
+make CC=/mnt/usr/bin/musl-gcc HOSTCC=cc LDFLAGS=--static CONFIG_PREFIX=/mnt install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -316,7 +321,7 @@ git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /mnt/COMPILACAO/COD
 
 
 echo "adicionando configuracao do wlroots";
-arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-WLROOTS /COMPILACAO/CODIGOFONTE-WLROOTS \
+meson setup /COMPILACAO/BUILD-WLROOTS /COMPILACAO/CODIGOFONTE-WLROOTS \
 --prefix=/usr/local \
 --buildtype=release \
 -Dexamples=false \
@@ -326,15 +331,15 @@ arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-WLROOTS /COMPILACAO/CODI
 -Dbackends=drm,libinput \
 -Dallocators=gbm \
 -Dsession=enabled \
--Dlibliftoff=enabled';
+-Dlibliftoff=enabled;
 
 
 echo "compilando wlroots";
-arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-WLROOTS';
+ninja -C /COMPILACAO/BUILD-WLROOTS;
 
 
 echo "instalando wlroots";
-arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-WLROOTS install';
+ninja -C /COMPILACAO/BUILD-WLROOTS install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -350,7 +355,7 @@ git clone https://github.com/swaywm/sway.git /mnt/COMPILACAO/CODIGOFONTE-SWAY;
 
 
 echo "adicionando configuracao do sway";
-arch-chroot /mnt bash -c 'PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
+PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
 meson setup /COMPILACAO/BUILD-SWAY /COMPILACAO/CODIGOFONTE-SWAY \
 --prefix=/usr/local \
 --buildtype=release \
@@ -361,15 +366,15 @@ meson setup /COMPILACAO/BUILD-SWAY /COMPILACAO/CODIGOFONTE-SWAY \
 -Dman-pages=disabled \
 -Dbash-completions=false \
 -Dzsh-completions=false \
--Dfish-completions=false';
+-Dfish-completions=false;
 
 
 echo "compilando wlroots";
-arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SWAY';
+ninja -C /COMPILACAO/BUILD-SWAY;
 
 
 echo "instalando wlroots";
-arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SWAY install';
+ninja -C /COMPILACAO/BUILD-SWAY install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -385,7 +390,7 @@ git clone https://github.com/systemd/systemd.git /mnt/COMPILACAO/CODIGOFONTE-SYS
 
 
 echo "adicionando configuracao do systemd";
-arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODIGOFONTE-SYSTEMD \
+meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODIGOFONTE-SYSTEMD \
 --prefix=/usr \
 --buildtype=release \
 -Dmode=release \
@@ -415,11 +420,11 @@ arch-chroot /mnt bash -c 'meson setup /COMPILACAO/BUILD-SYSTEMD /COMPILACAO/CODI
 
 
 echo "compilando systemd";
-arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SYSTEMD';
+ninja -C /COMPILACAO/BUILD-SYSTEMD;
 
 
 echo "instalando systemd";
-arch-chroot /mnt bash -c 'ninja -C /COMPILACAO/BUILD-SYSTEMD install';
+ninja -C /COMPILACAO/BUILD-SYSTEMD install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -435,7 +440,7 @@ echo "/usr/local/lib" > /etc/ld.so.conf.d/local.conf;
 
 
 echo "atualizando linker";
-arch-chroot /mnt bash -c 'ldconfig';
+ldconfig;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -483,11 +488,11 @@ echo bux > /mnt/etc/hostname;
 
 
 echo "adicionando senha bux ao usuario root";
-arch-chroot /mnt bash -c 'echo -e "bux\nbux" | passwd root > /dev/null 2>&1';
+echo -e "bux\nbux" | passwd root > /dev/null 2>&1;
 
 
 echo "adicionando usuario normal com nome bux";
-arch-chroot /mnt bash -c 'useradd -m -g users -G wheel bux';
+useradd -m -g users -G wheel bux;
 
 
 echo "adicionando senha bux ao usuario normal";
