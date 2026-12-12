@@ -1,11 +1,14 @@
 #!/bin/bash
 set -e
 trap 'echo "FALHOU no comando: $BASH_COMMAND"' ERR
-clear;
-export HISTSIZE=0;
-export HISTFILESIZE=0;
-unset HISTFILE;
-export MAKEFLAGS="-j$(nproc)"
+clear && \
+export HISTSIZE=0 && \
+export HISTFILESIZE=0 && \
+unset HISTFILE && \
+export MAKEFLAGS="-j$(nproc)" && \
+export CFLAGS="-O2 -pipe" && \
+export CXXFLAGS="$CFLAGS";
+
 
 
 echo "formatando 1 disco rigido valido";
