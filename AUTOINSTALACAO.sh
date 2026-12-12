@@ -52,26 +52,6 @@ tmpfs /home/bux/.cache tmpfs defaults,nosuid,nodev,noatime,uid=1000,gid=1000,mod
 mount -a -v;
 
 
-#echo "configurando systemd-boot";
-#bootctl --esp-path=/mnt/boot install > /dev/null 2>&1;
-
-
-echo "adicionando diretorio /mnt/boot/EFI/loader/entries";
-mkdir -p /mnt/boot/loader/entries;
-
-
-echo "adicionando arquivo de configuração do systemd-boot em /mnt/boot/EFI/loader/entries/arch.conf";
-echo "title BUX
-linux /vmlinuz-bux
-options root=PARTUUID=$(blkid -s PARTUUID -o value "$ROOT") rootfstype=btrfs rootwait rw quiet loglevel=3" > /mnt/boot/loader/entries/arch.conf;
-
-
-echo "adicionando arquivo de configuração do systemd-boot em /mnt/boot/EFI/loader/loader.conf";
-echo "default arch.conf
-timeout 0
-editor no" > /mnt/boot/loader/loader.conf
-
-
 echo "adicionando diretorio /C";
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 
@@ -181,7 +161,7 @@ make -C /C;
 
 
 echo "copiando linux pro diretorio /boot";
-cp /C/arch/x86/boot/bzImage /mnt/boot/vmlinuz-bux;
+cp /C/arch/x86/boot/bzImage /mnt/boot/bux;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -376,52 +356,6 @@ rm -rf /C/*;
 #rm -rf /mnt/COMPILACAO;
 
 
-#echo "adicionando pasta COMPILACAO no diretorio /mnt";
-#mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-SYSTEMD,BUILD-SYSTEMD};
-
-
-echo "baixando repositorio do systemd";
-git clone https://github.com/systemd/systemd.git /C/CODIGOFONTE-SYSTEMD;
-
-
-echo "adicionando configuracao do systemd";
-meson setup /C/BUILD-SYSTEMD /C/CODIGOFONTE-SYSTEMD \
---prefix=/mnt/usr \
---buildtype=release \
--Dmode=release \
--Dman=disabled \
--Dhtml=disabled \
--Dtranslations=false \
--Dimportd=disabled \
--Dvmspawn=disabled \
--Dnspawn=disabled \
--Dmachined=false \
--Dcoredump=false \
--Dtests=false \
--Dslow-tests=false \
--Dfuzz-tests=false \
--Dremote=disabled \
--Dtpm=false \
--Dtpm2=disabled \
--Dqrencode=disabled \
--Daudit=disabled \
--Drandomseed=false \
--Dfirstboot=false \
--Dhibernate=false \
--Dkmod=disabled \
--Dselinux=disabled \
--Dnetworkd=true \
--Dresolve=true;
-
-
-echo "compilando systemd";
-ninja -C /C/BUILD-SYSTEMD;
-
-
-echo "instalando systemd";
-ninja -C /C/BUILD-SYSTEMD install;
-
-
 echo "excluindo diretorio /COMPILACAO";
 rm -rf /C;
 
@@ -440,15 +374,6 @@ rm -rf /C;
 
 echo "excluindo diretorio /COMPILACAO";
 rm -rf /C/*;
-
-
-echo "criando pasta systemd no diretorio /mnt/etc";
-mkdir -p /mnt/etc/systemd;
-
-
-echo "desativando armazenamento de logs";
-echo "[Journal]
-Storage=none" > /mnt/etc/systemd/journald.conf;
 
 
 echo "adicionando arquivo mkinitcpio.conf no diretorio /mnt/etc";
@@ -587,64 +512,6 @@ chmod -R u+rwX /mnt/home/bux/.config;
 #include /etc/sway/config.d/*" | tee \
 #/mnt/home/bux/.config/sway/config \
 #/mnt/etc/sway/config > /dev/null 2>&1;
-
-
-echo "criando diretorio do systemd";
-mkdir -p /mnt/etc/systemd/system/multi-user.target.wants;
-
-
-echo "adicionando autologin do tty1";
-echo "[Unit]
-After=systemd-user-sessions.service plymouth-quit-wait.service
-Before=getty.target
-[Service]
-ExecStart=-/usr/bin/agetty --autologin bux --noclear tty1 linux
-Type=idle
-Restart=always
-RestartSec=0
-UtmpIdentifier=tty1
-TTYPath=/dev/tty1
-TTYReset=yes
-TTYVHangup=yes
-StandardInput=tty
-StandardOutput=tty
-[Install]
-WantedBy=multi-user.target" > /mnt/etc/systemd/system/autologin.service
-
-
-echo "adicionando autologin na inicialização";
-ln -s /mnt/etc/systemd/system/autologin.service \
-/mnt/etc/systemd/system/multi-user.target.wants/autologin.service;
-
-
-echo "adicionando serviço networkd na inicialização";
-ln -s /usr/lib/systemd/system/systemd-networkd.service \
-/mnt/etc/systemd/system/multi-user.target.wants/systemd-networkd.service;
-
-
-echo "criando diretorio /mnt/etc/systemd/system/sysinit.target.wants";
-mkdir -p /mnt/etc/systemd/system/sysinit.target.wants;
-
-
-echo "adicionando serviço resolved na inicialização";
-ln -s /usr/lib/systemd/system/systemd-resolved.service \
-/mnt/etc/systemd/system/sysinit.target.wants/systemd-resolved.service
-
-
-echo "desativando serviços inuteis na inicialização do sistema";
-rm -rf /mnt/etc/systemd/system/*.wants/systemd-timesyncd.service;
-
-
-echo "adicionando arquivo de configuração ethernet";
-echo "[Match]
-Name=en*
-[Network]
-DHCP=yes" > /mnt/etc/systemd/network/20-wired.network;
-
-
-echo "adicionando link simbolico do ethernet";
-ln -sf /run/systemd/resolve/stub-resolv.conf \
-/mnt/etc/resolv.conf;
 
 
 echo "removendo linhas que começam com jogo da velha e espaços vazios";
