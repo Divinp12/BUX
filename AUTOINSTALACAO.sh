@@ -486,20 +486,20 @@ echo "adicionando senha bux ao usuario root";
 echo -e "bux\nbux" | passwd root > /dev/null 2>&1;
 
 
-echo "adicionando usuario normal com nome bux";
-useradd -m -g users -G wheel bux;
+#echo "adicionando usuario normal com nome bux";
+#useradd -m -g users -G wheel bux;
 
 
-echo "adicionando senha bux ao usuario normal";
-arch-chroot /mnt bash -c 'echo -e "bux\nbux" | passwd bux > /dev/null 2>&1';
+#echo "adicionando senha bux ao usuario normal";
+#echo -e "bux\nbux" | passwd bux > /dev/null 2>&1;
 
 
-echo "aplicando caracteres portugues brasileiro";
-arch-chroot /mnt bash -c 'locale-gen > /dev/null 2>&1';
+#echo "aplicando caracteres portugues brasileiro";
+#locale-gen > /dev/null 2>&1;
 
 
-echo "sincronizando relogio";
-arch-chroot /mnt bash -c 'hwclock --systohc > /dev/null 2>&1';
+#echo "sincronizando relogio";
+#hwclock --systohc > /dev/null 2>&1;
 
 
 echo "adicionando conexão ipv6 no sistema";
@@ -508,8 +508,8 @@ echo "127.0.0.1 localhost.localdomain localhost
 127.0.0.1 bux.localdomain bux" > /mnt/etc/hosts;
 
 
-echo "adicionando usuario normal (bux) ao sudo no arquivo sudoers";
-echo "bux ALL=(ALL:ALL) NOPASSWD: ALL" >> /mnt/etc/sudoers;
+#echo "adicionando usuario normal (bux) ao sudo no arquivo sudoers";
+#echo "bux ALL=(ALL:ALL) NOPASSWD: ALL" >> /mnt/etc/sudoers;
 
 
 echo "criando autostartx do sway";
@@ -546,7 +546,7 @@ EXEMPLO DE ATALHO PARA ABRIR FIREFOX:
 bindsym \$mod+f firefox
 AO RECARREGAR COM SUPER + X E EXECUTAR SUPER + F,
 IRÁ ABRIR O FIREFOX CASO ESTEJA INSTADO NO SISTEMA.
-\" > /mnt/home/bux/.bash_profile;
+\"" > /mnt/home/bux/.bash_profile;
 
 
 echo "criando diretorio /home/bux/.config";
@@ -561,32 +561,32 @@ echo "alterando permissões de leitura e escrita no diretorio /home/bux/.config"
 chmod -R u+rwX /mnt/home/bux/.config;
 
 
-echo "criando diretorio /home/bux/.config/sway";
-mkdir -p /mnt/home/bux/.config/sway;
+#echo "criando diretorio /home/bux/.config/sway";
+#mkdir -p /mnt/home/bux/.config/sway;
 
 
-echo "adicionando diretorio de configuração extra do sway";
-mkdir -p /mnt/etc/sway;
+#echo "adicionando diretorio de configuração extra do sway";
+#mkdir -p /mnt/etc/sway;
 
 
-echo "criando arquivo de configuração do sway nos diretorios /mnt/home/bux/.config/sway/config e /mnt/etc/sway/config";
-echo "set \$mod Mod4
-default_border pixel 1
-default_floating_border none
-input * { pointer_accel 0 }
-output * bg #000000 solid_color
-output * { compositor none }
-bindsym \$mod+z kill
-bindsym \$mod+x reload
-bindsym \$mod+c fullscreen toggle
-bindsym \$mod+v exec pactl set-sink-volume @DEFAULT_SINK@ +1%
-bindsym \$mod+b exec pactl set-sink-volume @DEFAULT_SINK@ -1%
-bindsym \$mod+n exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
-bindsym \$mod+1 poweroff
-bindsym \$mod+2 reboot
-include /etc/sway/config.d/*" | tee \
-/mnt/home/bux/.config/sway/config \
-/mnt/etc/sway/config > /dev/null 2>&1;
+#echo "criando arquivo de configuração do sway nos diretorios /mnt/home/bux/.config/sway/config e /mnt/etc/sway/config";
+#echo "set \$mod Mod4
+#default_border pixel 1
+#default_floating_border none
+#input * { pointer_accel 0 }
+#output * bg #000000 solid_color
+#output * { compositor none }
+#bindsym \$mod+z kill
+#bindsym \$mod+x reload
+#bindsym \$mod+c fullscreen toggle
+#bindsym \$mod+v exec pactl set-sink-volume @DEFAULT_SINK@ +1%
+#bindsym \$mod+b exec pactl set-sink-volume @DEFAULT_SINK@ -1%
+#bindsym \$mod+n exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+#bindsym \$mod+1 poweroff
+#bindsym \$mod+2 reboot
+#include /etc/sway/config.d/*" | tee \
+#/mnt/home/bux/.config/sway/config \
+#/mnt/etc/sway/config > /dev/null 2>&1;
 
 
 echo "criando diretorio do systemd";
