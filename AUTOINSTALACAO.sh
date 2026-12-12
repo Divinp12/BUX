@@ -395,12 +395,12 @@ echo "KEYMAP=us
 FONT=lat9w-16" > /mnt/etc/vconsole.conf;
 
 
-echo "adicionando caracteres portugues brasileiro";
-echo "pt_BR.UTF-8 UTF-8" > /mnt/etc/locale.gen;
+#echo "adicionando caracteres portugues brasileiro";
+#echo "pt_BR.UTF-8 UTF-8" > /mnt/etc/locale.gen;
 
 
-echo "adicionando idioma portugues brasileiro";
-echo "LANG=pt_BR.UTF-8" > /mnt/etc/locale.conf;
+#echo "adicionando idioma portugues brasileiro";
+#echo "LANG=pt_BR.UTF-8" > /mnt/etc/locale.conf;
 
 
 echo "adicionando nome bux ao usuario root no arquivo hostname";
@@ -529,10 +529,6 @@ vconsole.conf,\
 fuse.conf,\
 ts.conf,\
 fstab} || true;
-
-
-echo "gravando dados da memoria no disco";
-sync > /dev/null 2>&1;
 
 
 echo "desmontando diretorio /mnt";
