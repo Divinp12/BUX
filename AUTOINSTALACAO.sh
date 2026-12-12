@@ -253,6 +253,28 @@ echo "excluindo diretorio /COMPILACAO";
 rm -rf /mnt/COMPILACAO;
 
 
+
+
+wget -P /mnt/COMPILACAO https://musl.libc.org/releases/musl-1.2.6.tar.gz;
+tar -xf /mnt/COMPILACAO/musl-1.2.6.tar.gz -C /mnt/COMPILACAO;
+/mnt/COMPILACAO/configure --prefix=/usr --disable-shared;
+make -C /mnt/COMPILACAO -j$(nproc);
+make -C /mnt/COMPILACAO DESTDIR=/mnt install -j$(nproc);
+
+
+echo "excluindo diretorio /COMPILACAO";
+rm -rf /mnt/COMPILACAO;
+
+mkdir -p /mnt/COMPILACAO;
+git clone --depth 1 https://github.com/tinycc/tinycc /mnt/COMPILACAO;
+/mnt/COMPILACAO/configure --prefix=/usr --config-musl --cc='/mnt/usr/bin/musl-gcc -static'
+make -C /mnt/COMPILACAO DESTDIR=/mnt install -j$(nproc);
+
+
+echo "excluindo diretorio /COMPILACAO";
+rm -rf /mnt/COMPILACAO;
+
+
 echo "adicionando pasta COMPILACAO no diretorio /mnt";
 mkdir -p /mnt/COMPILACAO/BUSYBOX;
 
