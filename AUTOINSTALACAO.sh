@@ -256,49 +256,39 @@ git -C /mnt/FIRMWARE checkout;
 
 
 
-wget -P /C https://musl.libc.org/releases/musl-1.2.6.tar.gz;
-tar -xf /C/musl-1.2.6.tar.gz -C /C;
-/C/configure --prefix=/usr --disable-shared;
+wget -P /C https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
+tar -xf /C/gcc-*.tar.xz -C /C;
+rm -rf /C/gcc-*.tar.xz;
+/C/gcc-16.2.0/contrib/download_prerequisites;
+/C/gcc-16.2.0/configure \
+--prefix=/usr \
+--enable-languages=c,c++ \
+--disable-multilib \
+--disable-nls \
+--disable-bootstrap \
+--disable-libsanitizer \
+--disable-libssp \
+--disable-libquadmath \
+--disable-libgomp \
+--disable-libvtv \
+--disable-libatomic \
+--enable-lto \
+--with-system-zlib;
 make -C /C;
 make -C /C DESTDIR=/mnt install;
 
 
-
 echo "excluindo diretorio /COMPILACAO";
 rm -rf /C/*;
 
 
-git clone --depth 1 https://github.com/tinycc/tinycc /C;
-/C/configure --prefix=/usr --config-musl --cc='/mnt/usr/bin/musl-gcc -static'
-make -C /C DESTDIR=/mnt install;
-
-
-echo "excluindo diretorio /COMPILACAO";
-rm -rf /C/*;
-
-
-echo "baixando busybox";
 wget -P /C https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
-
-
-echo "configurando busybox";
-tar -xjf /C/busybox-1.37.0.tar.bz2 -C /C;
-
-
-echo "configurando busybox";
+tar -xjf /C/busybox-1.38.0.tar.bz2 -C /C;
+rm -rf /C/busybox-*.tar.bz2;
 make -C /C defconfig;
-
-
-echo "configurando busybox";
 make -C /C oldconfig;
-
-
-echo "compilando busybox";
 make -C /C;
-
-
-echo "instalando busybox";
-make CC=/mnt/usr/bin/musl-gcc HOSTCC=cc LDFLAGS=--static CONFIG_PREFIX=/mnt install;
+make HOSTCC=cc LDFLAGS=--static CONFIG_PREFIX=/mnt install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -374,26 +364,6 @@ rm -rf /C/*;
 #rm -rf /mnt/COMPILACAO;
 
 
-echo "excluindo diretorio /COMPILACAO";
-rm -rf /C;
-
-
-#echo "adicionando diretorio /etc/ld.so.conf.d";
-#mkdir -p /etc/ld.so.conf.d;
-
-
-#echo "adicionando arquivo local.conf em /etc/ld.so.conf.d";
-#echo "/usr/local/lib" > /etc/ld.so.conf.d/local.conf;
-
-
-#echo "atualizando linker";
-#ldconfig;
-
-
-echo "excluindo diretorio /COMPILACAO";
-rm -rf /C/*;
-
-
 echo "sobrescrevendo arquivo vconsole.conf no diretorio /etc";
 echo "KEYMAP=us
 FONT=lat9w-16" > /mnt/etc/vconsole.conf;
@@ -447,13 +417,6 @@ fi;
 sudo rm -rf /home/bux/.bash_history;
 clear;
 echo \"
-INFORMAÇÕES DE PACOTES:
-INSTALAR PACOTES (i nome-do-pacote)
-DESISTALAR PACOTES (d nome-do-pacote)
-ATUALIZAR PACOTES (a nome-do-pacote ou apenas a para todos)
-MOSTRA PACOTES INSTALADOS (m nome-do-pacote ou apenas m para todos)
-EXEMPLO: i firefox
-
 INFORMAÇÕES DO SWAY (INTERFACE GRAFICA):
 ABRIR/TROCAR TERMINAIS (TTY1, TTY2, TTY3, ...): CTRL + ALT + F1 ATÉ F12, POR PADRÃO O SWAY É EXECUTADO EM TTY1
 FECHAR PROGRAMA: SUPER + Z "CURSOR PRECISA ESTA NO ESPAÇO DA JANELA"
@@ -535,5 +498,5 @@ echo "desmontando diretorio /mnt";
 umount -R /mnt || true;
 
 
-echo "reiniciando forcadamente";
+echo "reiniciando";
 #reboot;
