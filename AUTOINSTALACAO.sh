@@ -372,20 +372,6 @@ echo "excluindo diretorio /COMPILACAO";
 rm -rf /C/*;
 
 
-echo "adicionando arquivo mkinitcpio.conf no diretorio /mnt/etc";
-echo "MODULES=()
-BINARIES=()
-FILES=()
-HOOKS=(base systemd autodetect modconf kms keyboard sd-vconsole block filesystems)
-COMPRESSION=\"\"" > /mnt/etc/mkinitcpio.conf;
-
-
-echo "adicionando arquivo linux.preset no diretorio /etc/mkinitcpio.d";
-echo "ALL_kver=\"/boot/vmlinuz-bux\"
-PRESETS=('default')
-default_image=\"\"" > /etc/mkinitcpio.d/linux.preset;
-
-
 echo "sobrescrevendo arquivo vconsole.conf no diretorio /etc";
 echo "KEYMAP=us
 FONT=lat9w-16" > /mnt/etc/vconsole.conf;
@@ -427,10 +413,6 @@ echo "adicionando conexão ipv6 no sistema";
 echo "127.0.0.1 localhost.localdomain localhost
 ::1 localhost.localdomain localhost
 127.0.0.1 bux.localdomain bux" > /mnt/etc/hosts;
-
-
-#echo "adicionando usuario normal (bux) ao sudo no arquivo sudoers";
-#echo "bux ALL=(ALL:ALL) NOPASSWD: ALL" >> /mnt/etc/sudoers;
 
 
 echo "criando autostartx do sway";
