@@ -6,7 +6,7 @@ export HISTSIZE=0 && \
 export HISTFILESIZE=0 && \
 unset HISTFILE && \
 export MAKEFLAGS="-j$(nproc)" && \
-export CFLAGS="-O2 -pipe" && \
+export CFLAGS="-O2 -g0 -pipe" && \
 export CXXFLAGS="$CFLAGS";
 
 
