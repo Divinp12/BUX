@@ -24,7 +24,7 @@ fi && \
 parted -s "$DISC" mklabel gpt && \
 parted -s "$DISC" mkpart ESP fat32 1MiB 41MiB && \
 parted -s "$DISC" set 1 esp on && \
-parted -s "$DISC" mkpart primary btrfs 41MiB 100% && \
+parted -s "$DISC" mkpart primary ext4 41MiB 100% && \
 partprobe > /dev/null 2>&1 && \
 mkfs.fat -F32 "$BOOT" > /dev/null 2>&1 && \
 mkfs.ext4 -F "$ROOT" > /dev/null 2>&1 && \
