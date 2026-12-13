@@ -52,6 +52,19 @@ tmpfs /var/log tmpfs defaults,nosuid,nodev,noatime,size=100% 0 0
 tmpfs /home/bux/.cache tmpfs defaults,nosuid,nodev,noatime,uid=1000,gid=1000,mode=700,size=100% 0 0" > /mnt/etc/fstab && \
 mount -a -v;
 
+mkdir -p /mnt/etc/init.d;
+
+echo "#!/bin/sh
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev" > /mnt/etc/init.d/rcS;
+
+
+echo "::sysinit:/etc/init.d/rcS
+::askfirst:/bin/sh
+::ctrlaltdel:/bin/umount -a -r
+::shutdown:/bin/umount -a -r" > /mnt/etc/inittab;
+
 
 echo "adicionando diretorio /C";
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
