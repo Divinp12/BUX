@@ -7,7 +7,8 @@ export HISTFILESIZE=0 && \
 unset HISTFILE && \
 export MAKEFLAGS="-j$(nproc)" && \
 export CFLAGS="-O2 -g0 -pipe" && \
-export CXXFLAGS="$CFLAGS";
+export CXXFLAGS="$CFLAGS" && \
+export KCFLAGS="$CFLAGS";
 
 
 echo "formatando 1 disco rigido valido";
