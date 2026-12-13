@@ -273,8 +273,8 @@ rm -rf /C/gcc-*.tar.xz;
 --disable-libatomic \
 --enable-lto \
 --with-system-zlib;
-make -C /C;
-make -C /C DESTDIR=/mnt install;
+make -C /C/gcc-16.2.0;
+make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 
 
 echo "excluindo diretorio /COMPILACAO";
@@ -300,7 +300,7 @@ rm -rf /C/*;
 
 
 wget -P /C https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
-tar -xjf /C/glibc-2.44.tar.xz -C /C;
+tar -xjf /C/busybox-*.tar.bz2 -C /C;
 rm -rf /C/busybox-*.tar.bz2;
 make -C /C defconfig;
 make -C /C oldconfig;
