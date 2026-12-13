@@ -255,7 +255,6 @@ echo "baixando firmware";
 git -C /mnt/FIRMWARE checkout;
 
 
-
 wget -P /C https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 tar -xf /C/gcc-*.tar.xz -C /C;
 rm -rf /C/gcc-*.tar.xz;
@@ -282,8 +281,26 @@ echo "excluindo diretorio /COMPILACAO";
 rm -rf /C/*;
 
 
+wget -P /C https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
+tar -xjf /C/glibc-*.tar.xz -C /C;
+rm -rf /C/glibc-*.tar.xz;
+/C/glibc-2.44/configure \
+--prefix=/usr \
+--disable-werror \
+--disable-nscd \
+--disable-build-nscd \
+--disable-profile \
+--disable-mathvec;
+make -C /C/glibc-2.44;
+make -C /C/glibc-2.44 DESTDIR=/mnt install;
+
+
+echo "excluindo diretorio /COMPILACAO";
+rm -rf /C/*;
+
+
 wget -P /C https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
-tar -xjf /C/busybox-1.38.0.tar.bz2 -C /C;
+tar -xjf /C/glibc-2.44.tar.xz -C /C;
 rm -rf /C/busybox-*.tar.bz2;
 make -C /C defconfig;
 make -C /C oldconfig;
