@@ -226,6 +226,7 @@ git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
 '!/qed' \
 '!/mrvl' \
 '!/intel/iwlwifi' \
+'!/radeon' \
 '!/agere_*' \
 '!/ar5523.bin' \
 '!/ar7010*.fw' \
