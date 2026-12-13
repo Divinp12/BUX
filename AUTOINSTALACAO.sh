@@ -22,13 +22,13 @@ BOOT="/dev/sda1"
 ROOT="/dev/sda2"
 fi && \
 parted -s "$DISC" mklabel gpt && \
-parted -s "$DISC" mkpart ESP fat32 1MiB 40MiB && \
+parted -s "$DISC" mkpart ESP fat32 1MiB 41MiB && \
 parted -s "$DISC" set 1 esp on && \
-parted -s "$DISC" mkpart primary btrfs 40MiB 100% && \
+parted -s "$DISC" mkpart primary btrfs 41MiB 100% && \
 partprobe > /dev/null 2>&1 && \
 mkfs.fat -F32 "$BOOT" > /dev/null 2>&1 && \
-mkfs.btrfs -f "$ROOT" > /dev/null 2>&1 && \
-mount --mkdir -o defaults,rw,noatime,compress-force=zstd:22 "$ROOT" /mnt > /dev/null 2>&1 && \
+mkfs.ext4 -F "$ROOT" > /dev/null 2>&1 && \
+mount --mkdir -o defaults,rw,noatime "$ROOT" /mnt > /dev/null 2>&1 && \
 mount --mkdir -t tmpfs -o rw,nosuid,nodev,noatime,size=100%,nr_inodes=819200,mode=755,inode64,huge=never tmpfs /mnt/run && \
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /mnt/tmp && \
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,size=100% tmpfs /mnt/var/cache && \
@@ -63,7 +63,7 @@ git -C /C sparse-checkout set --no-cone '/*' \
 '!/fs/exfat/**/*.[ch]' \
 '!/fs/ntfs3/**/*.[ch]' \
 '!/fs/ntfs/**/*.[ch]' \
-'!/fs/ext4/**/*.[ch]' \
+'!/fs/btrfs/**/*.[ch]' \
 '!/fs/xfs/**/*.[ch]' \
 '!/fs/f2fs/**/*.[ch]' \
 '!/fs/nfs/**/*.[ch]' \
@@ -129,7 +129,7 @@ echo "configurando modulos do kernel";
 -e PARTITION_ADVANCED -e EFI_PARTITION \
 -e USB_SUPPORT -e USB -e USB_PCI -e USB_XHCI_HCD -e USB_XHCI_PCI -e USB_EHCI_HCD -e USB_EHCI_PCI \
 -e USB_STORAGE -e USB_UAS \
--d EXT4_FS -e BTRFS_FS -e BTRFS_FS_POSIX_ACL -e FAT_FS -e VFAT_FS -e NLS -e NLS_CODEPAGE_437 -e NLS_ASCII -e NLS_UTF8 \
+-e EXT4_FS -d BTRFS_FS -d BTRFS_FS_POSIX_ACL -e FAT_FS -e VFAT_FS -e NLS -e NLS_CODEPAGE_437 -e NLS_ASCII -e NLS_UTF8 \
 --set-str FAT_DEFAULT_IOCHARSET ascii \
 -e EFI -e EFI_STUB -e EFIVAR_FS -e FB -e FB_EFI -e FB_DEVICE -e FRAMEBUFFER_CONSOLE \
 -e DRM -e DRM_KMS_HELPER -e DRM_FBDEV_EMULATION -e DRM_CLIENT_DEFAULT_FBDEV \
@@ -144,7 +144,10 @@ echo "configurando modulos do kernel";
 -d WIRELESS -d CFG80211 -d MAC80211 -d WLAN -d WLAN_VENDOR_INTEL -d IWLWIFI -d IWLMVM \
 -e USB_NET_DRIVERS -e USB_USBNET -e USB_NET_CDCETHER -e USB_NET_CDC_NCM -e USB_NET_RNDIS_HOST \
 -d NEW_LEDS -d LEDS_CLASS -d LEDS_TRIGGERS -d RFKILL_LEDS -d SND_HDA_GENERIC_LEDS -d SND_CTL_LED -d INPUT_LEDS \
--e ZSTD_COMPRESS -e ZSTD_DECOMPRESS;
+-d ZSTD_COMPRESS -d ZSTD_DECOMPRESS \
+-d DEBUG -d DEBUG_KERNEL -d DEBUG_INFO -d DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT -d DEBUG_INFO_DWARF4 \
+-d DEBUG_INFO_DWARF5 -d DEBUG_MUTEXES -d DEBUG_SPINLOCK -d DEBUG_ATOMIC_SLEEP -d DEBUG_PREEMPT;
+
 
 
 echo "configurando dependencias linux";
