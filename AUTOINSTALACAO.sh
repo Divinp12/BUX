@@ -39,6 +39,10 @@ mkdir -p /mnt/etc && \
 echo "PARTUUID=$(blkid -s PARTUUID -o value "$BOOT") /boot vfat rw,noatime,iocharset=ascii 0 2
 PARTUUID=$(blkid -s PARTUUID -o value "$ROOT") / ext4 defaults,rw,noatime 0 1
 tmpfs /run tmpfs rw,nosuid,nodev,noatime,size=100%,nr_inodes=819200,mode=755,inode64,huge=never 0 0
+proc /proc proc nosuid,noexec,nodev 0 0
+sysfs /sys sysfs nosuid,noexec,nodev 0 0
+devtmpfs /dev devtmpfs mode=0755,nosuid 0 0
+devpts /dev/pts devpts gid=5,mode=0620 0 0
 tmpfs /tmp tmpfs defaults,nosuid,nodev,noatime,mode=1777,size=100% 0 0
 tmpfs /var/cache tmpfs defaults,nosuid,nodev,noatime,size=100% 0 0
 tmpfs /var/tmp tmpfs defaults,nosuid,nodev,noatime,mode=1777,size=100% 0 0
