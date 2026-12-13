@@ -10,7 +10,6 @@ export CFLAGS="-O2 -pipe" && \
 export CXXFLAGS="$CFLAGS";
 
 
-
 echo "formatando 1 disco rigido valido";
 if wipefs -a /dev/nvme0n1 > /dev/null 2>&1; then
 DISC="/dev/nvme0n1"
