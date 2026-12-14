@@ -20,19 +20,19 @@ mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpf
 
 echo "formatando 1 disco rigido valido";
 if wipefs -a /dev/nvme0n1 > /dev/null 2>&1; then
-DISC="/dev/nvme0n1"
-BOOT="/dev/nvme0n1p1"
-ROOT="/dev/nvme0n1p2"
+DISC="/dev/nvme0n1";
+BOOT="/dev/nvme0n1p1";
+ROOT="/dev/nvme0n1p2";
 else
 wipefs -a /dev/sda > /dev/null 2>&1;
-DISC="/dev/sda"
-BOOT="/dev/sda1"
-ROOT="/dev/sda2"
+DISC="/dev/sda";
+BOOT="/dev/sda1";
+ROOT="/dev/sda2";
 fi && \
-parted -s "$DISC" mklabel gpt && \
-parted -s "$DISC" mkpart ESP fat32 1MiB 41MiB && \
-parted -s "$DISC" set 1 esp on && \
-parted -s "$DISC" mkpart primary ext4 41MiB 100% && \
+parted -s "$DISC" mklabel gpt > /dev/null 2>&1 && \
+parted -s "$DISC" mkpart ESP fat32 1MiB 41MiB > /dev/null 2>&1 && \
+parted -s "$DISC" set 1 esp on > /dev/null 2>&1 && \
+parted -s "$DISC" mkpart primary ext4 41MiB 100% > /dev/null 2>&1 && \
 partprobe > /dev/null 2>&1 && \
 mkfs.fat -F32 "$BOOT" > /dev/null 2>&1 && \
 mkfs.ext4 -F "$ROOT" > /dev/null 2>&1 && \
