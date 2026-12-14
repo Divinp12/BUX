@@ -10,11 +10,20 @@ export CFLAGS="-O2 -g0 -pipe" && \
 export CXXFLAGS="$CFLAGS" && \
 export KCFLAGS="$CFLAGS";
 
-LIMPAR() {
+
+BAIXAR() {
+PACOTE=$(basename "$1" | sed -E 's/-[0-9].*$//');
+
 echo "desmontando diretorio /C" && \
-umount -R /C && \
-echo "adicionando diretorio /C" && \
-mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+umount -R /C || true && \
+echo "adicionando diretorio /C na RAM" && \
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C && \
+echo "baixando pacote $PACOTE" && \
+wget -P /C "$1" && \
+echo "extraindo pacote $PACOTE" && \
+tar -xf /C/"${1##*/}" -C /C > /dev/null 2>&1 && \
+echo "removendo pacote $PACOTE" && \
+rm -f /C/"${1##*/}"
 }
 
 
@@ -73,7 +82,7 @@ echo "::sysinit:/etc/init.d/rcS
 ::shutdown:/bin/umount -a -r" > /mnt/etc/inittab;
 
 
-LIMPAR
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 
 
 echo "baixando informacoes do repositorio codigo fonte do linux";
@@ -260,9 +269,7 @@ echo "baixando firmware";
 git -C /mnt/FIRMWARE checkout;
 
 
-wget -P /C https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
-tar -xf /C/gcc-*.tar.xz -C /C;
-rm -rf /C/gcc-*.tar.xz;
+BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 /C/gcc-16.2.0/contrib/download_prerequisites;
 /C/gcc-16.2.0/configure \
 --prefix=/usr \
@@ -282,12 +289,7 @@ make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 
 
-LIMPAR
-
-
-wget -P /C https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
-tar -xjf /C/glibc-*.tar.xz -C /C;
-rm -rf /C/glibc-*.tar.xz;
+BAIXAR https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
 /C/glibc-2.44/configure \
 --prefix=/usr \
 --disable-werror \
@@ -299,24 +301,14 @@ make -C /C/glibc-2.44;
 make -C /C/glibc-2.44 DESTDIR=/mnt install;
 
 
-LIMPAR
-
-
-wget -P /C https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
-tar -xjf /C/busybox-*.tar.bz2 -C /C;
-rm -rf /C/busybox-*.tar.bz2;
+BAIXAR https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
 make -C /C defconfig;
 make -C /C oldconfig;
 make -C /C;
 make HOSTCC=cc LDFLAGS="-static" CONFIG_PREFIX=/mnt install;
 
 
-LIMPAR
-
-
-wget -P /C https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz;
-tar -xjf /C/wpa_supplicant-*.tar.gz -C /C;
-rm -rf /C/wpa_supplicant-*.tar.gz;
+BAIXAR https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz;
 echo "CONFIG_BACKEND=file
 CONFIG_CTRL_IFACE=y
 # Wi-Fi
