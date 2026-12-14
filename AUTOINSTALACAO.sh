@@ -10,6 +10,13 @@ export CFLAGS="-O2 -g0 -pipe" && \
 export CXXFLAGS="$CFLAGS" && \
 export KCFLAGS="$CFLAGS";
 
+LIMPAR() {
+echo "desmontando diretorio /C" && \
+umount -R /C && \
+echo "adicionando diretorio /C" && \
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+}
+
 
 echo "formatando 1 disco rigido valido";
 if wipefs -a /dev/nvme0n1 > /dev/null 2>&1; then
@@ -66,8 +73,7 @@ echo "::sysinit:/etc/init.d/rcS
 ::shutdown:/bin/umount -a -r" > /mnt/etc/inittab;
 
 
-echo "adicionando diretorio /C";
-mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+LIMPAR
 
 
 echo "baixando informacoes do repositorio codigo fonte do linux";
@@ -181,8 +187,7 @@ echo "copiando linux pro diretorio /boot";
 cp /C/arch/x86/boot/bzImage /mnt/boot/bux;
 
 
-echo "excluindo diretorio /C";
-rm -rf /C/*;
+LIMPAR
 
 
 echo "criando diretorio /usr/lib/firmware";
@@ -277,8 +282,7 @@ make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 
 
-echo "excluindo diretorio /C";
-rm -rf /C/*;
+LIMPAR
 
 
 wget -P /C https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
@@ -295,8 +299,7 @@ make -C /C/glibc-2.44;
 make -C /C/glibc-2.44 DESTDIR=/mnt install;
 
 
-echo "excluindo diretorio /C";
-rm -rf /C/*;
+LIMPAR
 
 
 wget -P /C https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
@@ -308,8 +311,7 @@ make -C /C;
 make HOSTCC=cc LDFLAGS="-static" CONFIG_PREFIX=/mnt install;
 
 
-echo "excluindo diretorio /C";
-rm -rf /C/*;
+LIMPAR
 
 
 wget -P /C https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz;
