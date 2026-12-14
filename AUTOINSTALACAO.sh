@@ -272,7 +272,7 @@ git -C /mnt/FIRMWARE checkout;
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
 env -C /C/gcc-16.2.0 ./configure \
---prefix=/mnt/usr \
+--prefix=/usr \
 --enable-languages=c,c++ \
 --disable-multilib \
 --disable-nls \
@@ -290,7 +290,7 @@ make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 
 
 BAIXAR https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
-/C/glibc-2.44/configure \
+env -C /C/glibc-2.44 ./configure \
 --prefix=/usr \
 --disable-werror \
 --disable-nscd \
