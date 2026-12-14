@@ -270,8 +270,8 @@ git -C /mnt/FIRMWARE checkout;
 
 
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
-/C/gcc-16.2.0/contrib/download_prerequisites;
-/C/gcc-16.2.0/configure \
+env -C /C/gcc-16.2.0 contrib/download_prerequisites;
+env -C /C/gcc-16.2.0/configure \
 --prefix=/usr \
 --enable-languages=c,c++ \
 --disable-multilib \
