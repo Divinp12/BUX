@@ -338,7 +338,7 @@ meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
 -Dbackends=drm,libinput \
 -Dallocators=gbm \
 -Dsession=enabled \
--Dlibliftoff=enabled;
+-Dlibliftoff=disabled;
 ninja -C /C/BUILD-WLROOTS;
 ninja -C /C/BUILD-WLROOTS install;
 
