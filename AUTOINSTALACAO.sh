@@ -369,6 +369,9 @@ ninja -C /C/BUILD-WLROOTS;
 ninja -C /C/BUILD-WLROOTS install;
 
 
+gcc /C/CODIGOFONTE-WLROOTS/tinywl.c -o /mnt/usr/bin/tinywl;
+
+
 echo "sobrescrevendo arquivo vconsole.conf no diretorio /etc";
 echo "KEYMAP=us
 FONT=lat9w-16" > /mnt/etc/vconsole.conf;
