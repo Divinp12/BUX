@@ -479,34 +479,6 @@ echo "alterando permissões de leitura e escrita no diretorio /home/bux/.config"
 chmod -R u+rwX /mnt/home/bux/.config;
 
 
-#echo "criando diretorio /home/bux/.config/sway";
-#mkdir -p /mnt/home/bux/.config/sway;
-
-
-#echo "adicionando diretorio de configuração extra do sway";
-#mkdir -p /mnt/etc/sway;
-
-
-#echo "criando arquivo de configuração do sway nos diretorios /mnt/home/bux/.config/sway/config e /mnt/etc/sway/config";
-#echo "set \$mod Mod4
-#default_border pixel 1
-#default_floating_border none
-#input * { pointer_accel 0 }
-#output * bg #000000 solid_color
-#output * { compositor none }
-#bindsym \$mod+z kill
-#bindsym \$mod+x reload
-#bindsym \$mod+c fullscreen toggle
-#bindsym \$mod+v exec pactl set-sink-volume @DEFAULT_SINK@ +1%
-#bindsym \$mod+b exec pactl set-sink-volume @DEFAULT_SINK@ -1%
-#bindsym \$mod+n exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
-#bindsym \$mod+1 poweroff
-#bindsym \$mod+2 reboot
-#include /etc/sway/config.d/*" | tee \
-#/mnt/home/bux/.config/sway/config \
-#/mnt/etc/sway/config > /dev/null 2>&1;
-
-
 echo "removendo linhas que começam com jogo da velha e espaços vazios";
 sed -i "/^\s*#/d; /^\s*$/d" \
 /mnt/home/bux/.bash_logout \
