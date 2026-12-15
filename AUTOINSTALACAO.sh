@@ -325,7 +325,20 @@ make -C /C/wpa_supplicant-2.12.2 LDFLAGS="-static";
 make -C /C/wpa_supplicant-2.12.2 BINDIR=/usr/bin LIBDIR=/usr/lib DESTDIR=/mnt install;
 
 
-umount -R /C || true && mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-MESA,BUILD-MESA};
+git clone https://gitlab.freedesktop.org/mesa/mesa.git /C/CODIGOFONTE-MESA;
+meson setup build \
+--prefix=/usr \
+--buildtype=release \
+-Dplatforms=wayland
+ninja -C /C/BUILD-MESA;
+ninja -C /C/BUILD-MESA install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
