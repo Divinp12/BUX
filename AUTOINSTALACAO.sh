@@ -325,73 +325,22 @@ make -C /C/wpa_supplicant-2.12.2 LDFLAGS="-static";
 make -C /C/wpa_supplicant-2.12.2 BINDIR=/usr/bin LIBDIR=/usr/lib DESTDIR=/mnt install;
 
 
-#echo "adicionando pasta COMPILACAO no diretorio /mnt";
-#mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
-
-
-#echo "baixando repositorio do wlroots";
-#git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /mnt/COMPILACAO/CODIGOFONTE-WLROOTS;
-
-
-#echo "adicionando configuracao do wlroots";
-#meson setup /COMPILACAO/BUILD-WLROOTS /COMPILACAO/CODIGOFONTE-WLROOTS \
-#--prefix=/usr/local \
-#--buildtype=release \
-#-Dexamples=false \
-#-Dxwayland=disabled \
-#-Dxcb-errors=disabled \
-#-Drenderers=gles2 \
-#-Dbackends=drm,libinput \
-#-Dallocators=gbm \
-#-Dsession=enabled \
-#-Dlibliftoff=enabled;
-
-
-#echo "compilando wlroots";
-#ninja -C /COMPILACAO/BUILD-WLROOTS;
-
-
-#echo "instalando wlroots";
-#ninja -C /COMPILACAO/BUILD-WLROOTS install;
-
-
-#echo "excluindo diretorio /COMPILACAO";
-#rm -rf /mnt/COMPILACAO;
-
-
-#echo "adicionando pasta COMPILACAO no diretorio /mnt";
-#mkdir -p /mnt/COMPILACAO/{CODIGOFONTE-SWAY,BUILD-SWAY};
-
-
-#echo "baixando repositorio do sway";
-#git clone https://github.com/swaywm/sway.git /mnt/COMPILACAO/CODIGOFONTE-SWAY;
-
-
-#echo "adicionando configuracao do sway";
-#PKG_CONFIG_PATH=/usr/local/lib/pkgconfig \
-#meson setup /COMPILACAO/BUILD-SWAY /COMPILACAO/CODIGOFONTE-SWAY \
-#--prefix=/usr/local \
-#--buildtype=release \
-#-Dswaybar=false \
-#-Dswaynag=false \
-#-Dtray=disabled \
-#-Dgdk-pixbuf=disabled \
-#-Dman-pages=disabled \
-#-Dbash-completions=false \
-#-Dzsh-completions=false \
-#-Dfish-completions=false;
-
-
-#echo "compilando wlroots";
-#ninja -C /COMPILACAO/BUILD-SWAY;
-
-
-#echo "instalando wlroots";
-#ninja -C /COMPILACAO/BUILD-SWAY install;
-
-
-#echo "excluindo diretorio /COMPILACAO";
-#rm -rf /mnt/COMPILACAO;
+umount -R /C || true && mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
+git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
+meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
+--prefix=/usr/local \
+--buildtype=release \
+-Dexamples=false \
+-Dxwayland=disabled \
+-Dxcb-errors=disabled \
+-Drenderers=gles2 \
+-Dbackends=drm,libinput \
+-Dallocators=gbm \
+-Dsession=enabled \
+-Dlibliftoff=enabled;
+ninja -C /C/BUILD-WLROOTS;
+ninja -C /C/BUILD-WLROOTS install;
 
 
 echo "sobrescrevendo arquivo vconsole.conf no diretorio /etc";
@@ -427,44 +376,16 @@ echo -e "bux\nbux" | passwd root > /dev/null 2>&1;
 #locale-gen > /dev/null 2>&1;
 
 
-#echo "sincronizando relogio";
-#hwclock --systohc > /dev/null 2>&1;
-
-
 echo "adicionando conexão ipv6 no sistema";
 echo "127.0.0.1 localhost.localdomain localhost
 ::1 localhost.localdomain localhost
 127.0.0.1 bux.localdomain bux" > /mnt/etc/hosts;
 
 
-echo "criando autostartx do sway";
+echo "criando arquivo .bash_profile";
 echo "export HISTSIZE=0;
 export HISTFILESIZE=0;
-unset HISTFILE;
-if [ \"\$(tty)\" = \"/dev/tty1\" ]; then
-LD_LIBRARY_PATH=/usr/local/lib exec sway > /dev/null 2>&1
-fi;
-sudo rm -rf /home/bux/.bash_history;
-clear;
-echo \"
-INFORMAÇÕES DO SWAY (INTERFACE GRAFICA):
-ABRIR/TROCAR TERMINAIS (TTY1, TTY2, TTY3, ...): CTRL + ALT + F1 ATÉ F12, POR PADRÃO O SWAY É EXECUTADO EM TTY1
-FECHAR PROGRAMA: SUPER + Z "CURSOR PRECISA ESTA NO ESPAÇO DA JANELA"
-REINICIAR CONFIGURAÇÕES DO SWAY: SUPER + X
-ENTRA OU SAIR NO MODO TELA CHEIA: SUPER + C "CURSOR PRECISA ESTA NO ESPAÇO DA JANELA"
-AUMENTAR VOLUME DO SOM: SUPER + V
-DIMINUIR VOLUME DO SOM: SUPER + B
-MUTAR MICROFONE: SUPER + N
-DESLIGAR MAQUINA: SUPER + 1
-REINICIAR MAQUINA: SUPER + 2
-
-ADICIONE ATALHOS DO SWAY NO ARQUIVO DE CONFIGURAÇÃO
-NO DIRETÓRIO /home/bux/.config/sway/config,
-EXEMPLO DE ATALHO PARA ABRIR FIREFOX:
-bindsym \$mod+f firefox
-AO RECARREGAR COM SUPER + X E EXECUTAR SUPER + F,
-IRÁ ABRIR O FIREFOX CASO ESTEJA INSTADO NO SISTEMA.
-\"" > /mnt/home/bux/.bash_profile;
+unset HISTFILE;" > /mnt/home/bux/.bash_profile;
 
 
 echo "criando diretorio /home/bux/.config";
