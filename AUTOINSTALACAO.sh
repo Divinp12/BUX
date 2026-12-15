@@ -329,12 +329,25 @@ umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-MESA,BUILD-MESA};
 git clone https://gitlab.freedesktop.org/mesa/mesa.git /C/CODIGOFONTE-MESA;
-meson setup build \
+meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 --prefix=/usr \
 --buildtype=release \
--Dplatforms=wayland
+-Dplatforms=wayland;
 ninja -C /C/BUILD-MESA;
 ninja -C /C/BUILD-MESA install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-WAYLAND,BUILD-WAYLAND};
+git clone https://gitlab.freedesktop.org/wayland/wayland.git /C/CODIGOFONTE-WAYLAND;
+meson setup /C/BUILD-WAYLAND /C/CODIGOFONTE-WAYLAND \
+--prefix=/usr \
+--buildtype=release \
+-Ddocumentation=false \
+-Dtests=false;
+ninja -C /C/BUILD-WAYLAND;
+ninja -C /C/BUILD-WAYLAND install;
 
 
 umount -R /C || true;
