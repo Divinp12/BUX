@@ -302,23 +302,6 @@ make -C /C;
 make HOSTCC=cc LDFLAGS="-static" CONFIG_PREFIX=/mnt install;
 
 
-BAIXAR https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz;
-echo "CONFIG_BACKEND=file
-CONFIG_CTRL_IFACE=y
-# Wi-Fi
-CONFIG_DRIVER_NL80211=y
-CONFIG_LIBNL32=y
-# Ethernet com autenticação IEEE 802.1X
-CONFIG_DRIVER_WIRED=y
-CONFIG_IEEE8021X_EAPOL=y
-# WPA/WPA2
-CONFIG_EAP_TLS=y
-CONFIG_EAP_PEAP=y
-CONFIG_EAP_TTLS=y" > /C/wpa_supplicant-2.12.2/.config
-make -C /C/wpa_supplicant-2.12.2 LDFLAGS="-static";
-make -C /C/wpa_supplicant-2.12.2 BINDIR=/usr/bin LIBDIR=/usr/lib DESTDIR=/mnt install;
-
-
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-MESA,BUILD-MESA};
