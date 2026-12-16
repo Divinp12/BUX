@@ -209,12 +209,7 @@ git clone --filter=blob:none --no-checkout --depth=1 https://gitlab.com/kernel-f
 
 echo "configurando diretorios de firmware";
 git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
-'!/ath3k-1.fw' \
-'!/ath6k' \
-'!/ath9k_htc' \
-'!/ath10k' \
-'!/ath11k' \
-'!/ath12k' \
+'!/ath*k*' \
 '!/mediatek' \
 '!/rtw88' \
 '!/rtw89' \
@@ -231,8 +226,7 @@ git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
 '!/dabusb' \
 '!/3com' \
 '!/go7007' \
-'!/keyspan' \
-'!/keyspan_pda' \
+'!/keyspan*' \
 '!/mellanox' \
 '!/qcom' \
 '!/netronome' \
