@@ -211,11 +211,9 @@ echo "configurando diretorios de firmware";
 git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
 '!/ath*k*' \
 '!/mediatek' \
-'!/rtw88' \
-'!/rtw89' \
+'!/rtw8*' \
 '!/bnx2x' \
-'!/cxgb3' \
-'!/cxgb4' \
+'!/cxgb*' \
 '!/wil6210.*' \
 '!/ti-connectivity' \
 '!/dvb-*' \
@@ -284,15 +282,12 @@ make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 
 
 BAIXAR https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
-env -C /C/glibc-2.44 ./configure \
+mkdir -p /C/glibc-2.44/build;
+env -C /C/glibc-2.44/build ../configure \
 --prefix=/usr \
---disable-werror \
---disable-nscd \
---disable-build-nscd \
---disable-profile \
---disable-mathvec;
-make -C /C/glibc-2.44;
-make -C /C/glibc-2.44 DESTDIR=/mnt install;
+--disable-werror;
+make -C /C/glibc-2.44/build;
+make -C /C/glibc-2.44/build DESTDIR=/mnt install;
 
 
 BAIXAR https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
@@ -309,7 +304,8 @@ git clone https://gitlab.freedesktop.org/mesa/mesa.git /C/CODIGOFONTE-MESA;
 meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 --prefix=/usr \
 --buildtype=release \
--Dplatforms=wayland;
+-Dplatforms=wayland \
+-Dglx=disabled;
 ninja -C /C/BUILD-MESA;
 ninja -C /C/BUILD-MESA install;
 
@@ -349,9 +345,9 @@ ninja -C /C/BUILD-WLROOTS install;
 gcc /C/CODIGOFONTE-WLROOTS/tinywl.c -o /mnt/usr/bin/tinywl;
 
 
-echo "sobrescrevendo arquivo vconsole.conf no diretorio /etc";
-echo "KEYMAP=us
-FONT=lat9w-16" > /mnt/etc/vconsole.conf;
+#echo "sobrescrevendo arquivo vconsole.conf no diretorio /etc";
+#echo "KEYMAP=us
+#FONT=lat9w-16" > /mnt/etc/vconsole.conf;
 
 
 #echo "adicionando caracteres portugues brasileiro";
@@ -362,12 +358,12 @@ FONT=lat9w-16" > /mnt/etc/vconsole.conf;
 #echo "LANG=pt_BR.UTF-8" > /mnt/etc/locale.conf;
 
 
-echo "adicionando nome bux ao usuario root no arquivo hostname";
-echo bux > /mnt/etc/hostname;
+#echo "adicionando nome bux ao usuario root no arquivo hostname";
+#echo bux > /mnt/etc/hostname;
 
 
-echo "adicionando senha bux ao usuario root";
-echo -e "bux\nbux" | passwd root > /dev/null 2>&1;
+#echo "adicionando senha bux ao usuario root";
+#echo -e "bux\nbux" | passwd root > /dev/null 2>&1;
 
 
 #echo "adicionando usuario normal com nome bux";
@@ -388,39 +384,39 @@ echo "127.0.0.1 localhost.localdomain localhost
 127.0.0.1 bux.localdomain bux" > /mnt/etc/hosts;
 
 
-echo "criando arquivo .bash_profile";
-echo "export HISTSIZE=0;
-export HISTFILESIZE=0;
-unset HISTFILE;" > /mnt/home/bux/.bash_profile;
+#echo "criando arquivo .bash_profile";
+#echo "export HISTSIZE=0;
+#export HISTFILESIZE=0;
+#unset HISTFILE;" > /mnt/home/bux/.bash_profile;
 
 
-echo "criando diretorio /home/bux/.config";
-mkdir -p /mnt/home/bux/.config;
+#echo "criando diretorio /home/bux/.config";
+#mkdir -p /mnt/home/bux/.config;
 
 
-echo "adicionando permissões de usuario normal no diretorio /home/bux/.config";
-chown -R 1000:1000 /mnt/home/bux/.config;
+#echo "adicionando permissões de usuario normal no diretorio /home/bux/.config";
+#chown -R 1000:1000 /mnt/home/bux/.config;
 
 
-echo "alterando permissões de leitura e escrita no diretorio /home/bux/.config";
-chmod -R u+rwX /mnt/home/bux/.config;
+#echo "alterando permissões de leitura e escrita no diretorio /home/bux/.config";
+#chmod -R u+rwX /mnt/home/bux/.config;
 
 
-echo "removendo linhas que começam com jogo da velha e espaços vazios";
-sed -i "/^\s*#/d; /^\s*$/d" \
-/mnt/home/bux/.bash_logout \
-/mnt/etc/{sudoers,\
-sudo.conf,\
-environment,\
-gai.conf,\
-host.conf,\
-healthd.conf,\
-mkinitcpio.conf,\
-libva.conf,\
-vconsole.conf,\
-fuse.conf,\
-ts.conf,\
-fstab} || true;
+#echo "removendo linhas que começam com jogo da velha e espaços vazios";
+#sed -i "/^\s*#/d; /^\s*$/d" \
+#/mnt/home/bux/.bash_logout \
+#/mnt/etc/{sudoers,\
+#sudo.conf,\
+#environment,\
+#gai.conf,\
+#host.conf,\
+#healthd.conf,\
+#mkinitcpio.conf,\
+#libva.conf,\
+#vconsole.conf,\
+#fuse.conf,\
+#ts.conf,\
+#fstab} || true;
 
 
 echo "desmontando diretorio /mnt";
