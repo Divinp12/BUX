@@ -261,6 +261,18 @@ echo "baixando firmware";
 git -C /mnt/FIRMWARE checkout;
 
 
+BAIXAR https://ftp.gnu.org/gnu/binutils/binutils-2.45.tar.xz
+env -C /C/binutils-2.45 ./configure \
+--prefix=/usr \
+--enable-gold \
+--enable-ld=default \
+--enable-plugins \
+--disable-nls \
+--disable-werror;
+make -C /C/binutils-2.45;
+make -C /C/binutils-2.45 install;
+
+
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
 env -C /C/gcc-16.2.0 ./configure \
