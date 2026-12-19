@@ -287,7 +287,14 @@ env -C /C/gcc-16.2.0 ./configure \
 --disable-libgomp \
 --disable-libvtv \
 --disable-libatomic \
---enable-lto \
+--disable-lto \
+--disable-libstdcxx-pch \
+--disable-libitm \
+--disable-libmudflap \
+--disable-checking \
+--without-isl \
+--disable-graphite \
+--disable-libcc1 \
 --with-system-zlib;
 make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 install;
@@ -307,7 +314,14 @@ env -C /C/gcc-16.2.0 ./configure \
 --disable-libgomp \
 --disable-libvtv \
 --disable-libatomic \
---enable-lto \
+--disable-lto \
+--disable-libstdcxx-pch \
+--disable-libitm \
+--disable-libmudflap \
+--disable-checking \
+--without-isl \
+--disable-graphite \
+--disable-libcc1 \
 --with-system-zlib;
 make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
