@@ -290,6 +290,26 @@ env -C /C/gcc-16.2.0 ./configure \
 --enable-lto \
 --with-system-zlib;
 make -C /C/gcc-16.2.0;
+make -C /C/gcc-16.2.0 install;
+
+
+BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
+env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
+env -C /C/gcc-16.2.0 ./configure \
+--prefix=/usr \
+--enable-languages=c,c++ \
+--disable-multilib \
+--disable-nls \
+--disable-bootstrap \
+--disable-libsanitizer \
+--disable-libssp \
+--disable-libquadmath \
+--disable-libgomp \
+--disable-libvtv \
+--disable-libatomic \
+--enable-lto \
+--with-system-zlib;
+make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 
 
