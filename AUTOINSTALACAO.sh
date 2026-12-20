@@ -276,9 +276,9 @@ make -C /C/binutils-2.45 install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
-mkdir -p /C/GLSLANG;
-git clone https://github.com/KhronosGroup/glslang.git /C/GLSLANG;
-cmake -C /C/GLSLANG \
+mkdir -p /C/{CODIGOFONTE-GLSLANG,BUILD-GLSLANG};
+git clone https://github.com/KhronosGroup/glslang.git /C/CODIGOFONTE-GLSLANG;
+cmake -S /C/CODIGOFONTE-GLSLANG -B /C/BUILD-GLSLANG \
 -G "Unix Makefiles" \
 -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_INSTALL_PREFIX=/usr \
