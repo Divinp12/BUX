@@ -331,7 +331,9 @@ BAIXAR https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
 mkdir -p /C/glibc-2.44/build;
 env -C /C/glibc-2.44/build ../configure \
 --prefix=/usr \
---disable-werror;
+--disable-werror \
+--disable-profile \
+--disable-nscd;
 make -C /C/glibc-2.44/build;
 make -C /C/glibc-2.44/build DESTDIR=/mnt install;
 
