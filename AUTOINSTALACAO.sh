@@ -285,8 +285,8 @@ cmake -S /C/CODIGOFONTE-GLSLANG -B /C/BUILD-GLSLANG \
 -DCMAKE_INSTALL_PREFIX=/usr \
 -DENABLE_OPT=OFF \
 -DBUILD_TESTING=OFF;
-make -C /C/GLSLANG;
-make -C /C/GLSLANG install;
+make -C /C/BUILD-GLSLANG;
+make -C /C/BUILD-GLSLANG install;
 
 
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
