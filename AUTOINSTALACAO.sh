@@ -353,7 +353,9 @@ meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 --prefix=/usr \
 --buildtype=release \
 -Dplatforms=wayland \
--Dglx=disabled;
+-Dglx=disabled \
+-Dbuild-tests=false \
+-Denable-glcpp-tests=false;
 ninja -C /C/BUILD-MESA;
 ninja -C /C/BUILD-MESA install;
 
