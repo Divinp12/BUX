@@ -193,11 +193,12 @@ echo "compilando linux";
 make -C /C;
 
 
-echo "copiando linux pro diretorio /boot";
-cp /C/arch/x86/boot/bzImage /mnt/boot/bux;
+echo "criando diretorio /mnt/boot/EFI/BOOT";
+mkdir -p /mnt/boot/EFI/BOOT;
 
 
-LIMPAR
+echo "movendo linux pro diretorio /boot/EFI/BOOT";
+mv /C/arch/x86/boot/bzImage /mnt/boot/EFI/BOOT/BOOTX64.EFI;
 
 
 echo "criando diretorio /usr/lib/firmware";
