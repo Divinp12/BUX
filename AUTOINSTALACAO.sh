@@ -298,32 +298,6 @@ env -C /C/gcc-16.2.0 ./configure \
 --with-system-zlib;
 make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 install;
-
-
-BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
-env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
-env -C /C/gcc-16.2.0 ./configure \
---prefix=/usr \
---enable-languages=c,c++ \
---disable-multilib \
---disable-nls \
---disable-bootstrap \
---disable-libsanitizer \
---disable-libssp \
---disable-libquadmath \
---disable-libgomp \
---disable-libvtv \
---disable-libatomic \
---disable-lto \
---disable-libstdcxx-pch \
---disable-libitm \
---disable-libmudflap \
---disable-checking \
---without-isl \
---disable-graphite \
---disable-libcc1 \
---with-system-zlib;
-make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 
 
