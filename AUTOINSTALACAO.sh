@@ -146,11 +146,7 @@ echo "configurando modulos do kernel";
 -e EXPERT -e 64BIT -e SMP -e SCHED_SMT -e SCHED_MC -e X86_X2APIC -e MTRR -e X86_PAT \
 -e HIGH_RES_TIMERS -e NO_HZ_IDLE -e HZ_250 -e CC_OPTIMIZE_FOR_PERFORMANCE \
 -d MODULES -d SLUB_TINY -d BLK_DEV_INITRD --set-val NR_CPUS 32 \
--e PRINTK 
-CONFIG_CMDLINE_BOOL=y
-CONFIG_CMDLINE_OVERRIDE=y
-
-CONFIG_CMDLINE="root=PARTUUID=$(blkid -s PARTUUID -o value \"$ROOT\") rootwait rw console=tty1 init=/bin/sh" \
+-e PRINTK -e CMDLINE_BOOL -e CMDLINE_OVERRIDE --set-str CMDLINE "root=PARTUUID=$(blkid -s PARTUUID -o value \"$ROOT\") rootwait rw console=tty1 init=/bin/sh" \
 -e BUG -e BLOCK -e TTY -e VT -e VT_CONSOLE -e UNIX98_PTYS -d LEGACY_PTYS -e MAGIC_SYSRQ \
 -e DEVTMPFS -d DEVTMPFS_MOUNT -e BINFMT_ELF -e BINFMT_SCRIPT -e MULTIUSER \
 -e PROC_FS -e PROC_SYSCTL -e SYSFS -e TMPFS -e TMPFS_POSIX_ACL -e TMPFS_XATTR -e SHMEM -e SYSVIPC \
