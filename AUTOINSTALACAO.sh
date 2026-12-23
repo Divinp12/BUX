@@ -382,7 +382,7 @@ ninja -C /C/BUILD-WLROOTS;
 ninja -C /C/BUILD-WLROOTS install;
 
 
-gcc /C/CODIGOFONTE-WLROOTS/tinywl.c -o /mnt/usr/bin/tinywl;
+gcc /C/CODIGOFONTE-WLROOTS/tinywl/tinywl.c -o /mnt/usr/bin/tinywl;
 
 
 #echo "sobrescrevendo arquivo vconsole.conf no diretorio /etc";
