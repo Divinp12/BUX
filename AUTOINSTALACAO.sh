@@ -310,8 +310,7 @@ env -C /C/gcc-16.2.0 ./configure \
 --disable-checking \
 --without-isl \
 --disable-graphite \
---disable-libcc1 \
---with-system-zlib;
+--disable-libcc1;
 make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 install;
 make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
