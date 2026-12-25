@@ -321,6 +321,12 @@ env -C /C/gcc-16.2.0 ./configure \
 --disable-checking \
 --without-isl \
 --disable-graphite \
+--disable-libada \
+--disable-libgdiagnostics \
+--disable-gcov \
+--disable-libgm2 \
+--disable-vtable-verify \
+--disable-liboffloadmic \
 --disable-libcc1;
 make -C /C/gcc-16.2.0;
 make -C /C/gcc-16.2.0 install;
