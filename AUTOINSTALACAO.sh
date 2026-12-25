@@ -263,6 +263,7 @@ git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
 '!/sms1xxx-*' \
 '!/isdbt_*' \
 '!/myri10ge_*' \
+'!/s5p-*' \
 '!/wsm_22.bin';
 
 
