@@ -260,6 +260,8 @@ git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
 '!/amd-ucode' \
 '!/hfi1_*' \
 '!/LICENSE*' \
+'!/sms1xxx-*' \
+'!/isdbt_*' \
 '!/wsm_22.bin';
 
 
