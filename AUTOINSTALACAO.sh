@@ -256,6 +256,10 @@ git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
 '!/sdd_sagrad_*.bin' \
 '!/vntwusb.fw' \
 '!/wfx' \
+'!/rtl_bt' \
+'!/amd-ucode' \
+'!/hfi1_*' \
+'!/LICENSE*' \
 '!/wsm_22.bin';
 
 
