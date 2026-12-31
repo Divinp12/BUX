@@ -336,7 +336,7 @@ meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 -Dzlib=disabled \
 -Denable-glcpp-tests=false;
 ninja -C /C/BUILD-MESA;
-ninja -C /C/BUILD-MESA install;
+DESTDIR=/mnt ninja -C /C/BUILD-MESA install;
 
 
 umount -R /C || true;
@@ -349,7 +349,7 @@ meson setup /C/BUILD-WAYLAND /C/CODIGOFONTE-WAYLAND \
 -Ddocumentation=false \
 -Dtests=false;
 ninja -C /C/BUILD-WAYLAND;
-ninja -C /C/BUILD-WAYLAND install;
+DESTDIR=/mnt ninja -C /C/BUILD-WAYLAND install;
 
 
 umount -R /C || true;
@@ -357,7 +357,7 @@ mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpf
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
---prefix=/usr/local \
+--prefix=/usr \
 --buildtype=release \
 -Dexamples=false \
 -Dxwayland=disabled \
@@ -368,7 +368,7 @@ meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
 -Dsession=enabled \
 -Dlibliftoff=disabled;
 ninja -C /C/BUILD-WLROOTS;
-ninja -C /C/BUILD-WLROOTS install;
+DESTDIR=/mnt ninja -C /C/BUILD-WLROOTS install;
 
 
 gcc /C/CODIGOFONTE-WLROOTS/tinywl/tinywl.c -o /mnt/usr/bin/tinywl;
