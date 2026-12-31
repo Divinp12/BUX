@@ -211,62 +211,34 @@ git clone --filter=blob:none --no-checkout --depth=1 https://gitlab.com/kernel-f
 
 echo "configurando diretorios de firmware";
 git -C /mnt/FIRMWARE sparse-checkout set --no-cone '/*' \
-'!/ath*k*' \
-'!/mediatek' \
-'!/rtw8*' \
-'!/bnx2x' \
-'!/cxgb*' \
-'!/wil6210.*' \
-'!/ti-connectivity' \
-'!/dvb-*' \
-'!/dvb_*' \
-'!/tigon' \
-'!/dpaa2' \
-'!/nxp' \
-'!/dabusb' \
-'!/3com' \
-'!/go7007' \
-'!/keyspan*' \
-'!/mellanox' \
-'!/qcom' \
-'!/netronome' \
-'!/brcm' \
-'!/qed' \
-'!/mrvl' \
-'!/intel/iwlwifi' \
-'!/radeon' \
-'!/agere_*' \
-'!/ar5523.bin' \
-'!/ar7010*.fw' \
-'!/ar9170-*.fw' \
-'!/ar9271.fw' \
-'!/htc_*.fw' \
-'!/carl9170*' \
-'!/atmel' \
-'!/cypress' \
-'!/lbtf_usb.bin' \
-'!/libertas' \
-'!/morsemicro' \
-'!/mwl8k' \
-'!/mwlwifi' \
-'!/rsi' \
-'!/rsi_91x.fw' \
-'!/rt[0-9]*.bin' \
-'!/rtlwifi' \
-'!/sdd_sagrad_*.bin' \
-'!/vntwusb.fw' \
-'!/wfx' \
-'!/rtl_bt' \
-'!/amd-ucode' \
-'!/hfi1_*' \
-'!/LICENSE*' \
-'!/sms1xxx-*' \
-'!/isdbt_*' \
-'!/myri10ge_*' \
-'!/s5p-*' \
-'!/ql2*.bin' \
-'!/r8a779x_*' \
-'!/README*' \
+'!/ath*k*' '!/mediatek' \
+'!/rtw8*' '!/bnx2x' \
+'!/cxgb*' '!/wil6210.*' \
+'!/ti-connectivity' '!/dvb-*' \
+'!/dvb_*' '!/tigon' \
+'!/dpaa2' '!/nxp' \
+'!/dabusb' '!/3com' \
+'!/go7007' '!/keyspan*' \
+'!/mellanox' '!/qcom' \
+'!/netronome' '!/brcm' \
+'!/qed' '!/mrvl' \
+'!/intel/iwlwifi' '!/radeon' \
+'!/agere_*' '!/ar5523.bin' \
+'!/ar7010*.fw' '!/ar9170-*.fw' \
+'!/ar9271.fw' '!/htc_*.fw' \
+'!/carl9170*' '!/atmel' \
+'!/cypress' '!/lbtf_usb.bin' \
+'!/libertas' '!/morsemicro' \
+'!/mwl8k' '!/mwlwifi' \
+'!/rsi' '!/rsi_91x.fw' \
+'!/rt[0-9]*.bin' '!/rtlwifi' \
+'!/sdd_sagrad_*.bin' '!/vntwusb.fw' \
+'!/wfx' '!/rtl_bt' \
+'!/amd-ucode' '!/hfi1_*' \
+'!/LICENSE*' '!/sms1xxx-*' \
+'!/isdbt_*' '!/myri10ge_*' \
+'!/s5p-*' '!/ql2*.bin' \
+'!/r8a779x_*' '!/README*' \
 '!/wsm_22.bin';
 
 
