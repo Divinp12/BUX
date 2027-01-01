@@ -384,6 +384,20 @@ DESTDIR=/mnt ninja -C /C/BUILD-LIBXKBCOMMON install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-PIXMAN,BUILD-PIXMAN};
+git clone https://gitlab.freedesktop.org/pixman/pixman.git /C/CODIGOFONTE-PIXMAN;
+meson setup /C/BUILD-PIXMAN /C/CODIGOFONTE-PIXMAN \
+--prefix=/PIXMAN \
+--buildtype=release \
+-Dlibpng=disabled \
+-Dtests=disabled \
+-Ddemos=disabled;
+ninja -C /C/BUILD-PIXMAN;
+DESTDIR=/mnt ninja -C /C/BUILD-PIXMAN install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
