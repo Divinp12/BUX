@@ -374,6 +374,7 @@ git clone https://github.com/xkbcommon/libxkbcommon.git /C/CODIGOFONTE-LIBXKBCOM
 meson setup /C/BUILD-LIBXKBCOMMON /C/CODIGOFONTE-LIBXKBCOMMON \
 --prefix=/LIBXKBCOMMON \
 --buildtype=release \
+-Denable-tools=false \
 -Denable-x11=false \
 -Denable-docs=false \
 -Denable-wayland=false;
