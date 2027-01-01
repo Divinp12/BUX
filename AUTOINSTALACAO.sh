@@ -275,7 +275,7 @@ make -C /C/BUILD-GLSLANG install;
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
 env -C /C/gcc-16.2.0 ./configure \
---prefix=/usr \
+--prefix=/GCC \
 --enable-languages=c,c++ \
 --disable-multilib \
 --disable-nls \
@@ -308,7 +308,7 @@ make -C /C/gcc-16.2.0 DESTDIR=/mnt install;
 BAIXAR https://ftp.gnu.org/gnu/glibc/glibc-2.44.tar.xz;
 mkdir -p /C/glibc-2.44/build;
 env -C /C/glibc-2.44/build ../configure \
---prefix=/usr \
+--prefix=/GLIBC \
 --disable-werror \
 --disable-profile \
 --disable-nscd;
@@ -328,7 +328,7 @@ mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpf
 mkdir -p /C/{CODIGOFONTE-WAYLAND,BUILD-WAYLAND};
 git clone https://gitlab.freedesktop.org/wayland/wayland.git /C/CODIGOFONTE-WAYLAND;
 meson setup /C/BUILD-WAYLAND /C/CODIGOFONTE-WAYLAND \
---prefix=/usr \
+--prefix=/WAYLAND \
 --buildtype=release \
 -Ddocumentation=false \
 -Ddtd_validation=false \
@@ -342,7 +342,7 @@ mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpf
 mkdir -p /C/{CODIGOFONTE-MESA,BUILD-MESA};
 git clone https://gitlab.freedesktop.org/mesa/mesa.git /C/CODIGOFONTE-MESA;
 meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
---prefix=/usr \
+--prefix=/MESA \
 --buildtype=release \
 -Dplatforms=wayland \
 -Dglx=disabled \
@@ -358,7 +358,7 @@ mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpf
 mkdir -p /C/{CODIGOFONTE-LIBDRM,BUILD-LIBDRM};
 git clone https://gitlab.freedesktop.org/mesa/drm.git /C/CODIGOFONTE-LIBDRM;
 meson setup /C/BUILD-LIBDRM /C/CODIGOFONTE-LIBDRM \
---prefix=/usr \
+--prefix=/LIBDRM \
 --buildtype=release \
 -Dtests=false \
 -Dudev=true \
@@ -372,7 +372,7 @@ mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpf
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
---prefix=/usr \
+--prefix=/WLROOTS \
 --buildtype=release \
 -Dexamples=false \
 -Dxwayland=disabled \
