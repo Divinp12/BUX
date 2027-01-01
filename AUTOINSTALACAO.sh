@@ -418,7 +418,7 @@ meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
 -Dexamples=false \
 -Dxwayland=disabled \
 -Dxcb-errors=disabled \
--Drenderers=gles2 \
+-Drenderers=vulkan \
 -Dbackends=drm,libinput \
 -Dallocators=gbm \
 -Dsession=enabled \
