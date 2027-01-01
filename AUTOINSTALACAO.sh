@@ -369,6 +369,20 @@ DESTDIR=/mnt ninja -C /C/BUILD-LIBDRM install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-LIBXKBCOMMON,BUILD-LIBXKBCOMMON};
+git clone https://github.com/xkbcommon/libxkbcommon.git /C/CODIGOFONTE-LIBXKBCOMMON;
+meson setup /C/BUILD-LIBXKBCOMMON /C/CODIGOFONTE-LIBXKBCOMMON \
+--prefix=/LIBXKBCOMMON \
+--buildtype=release \
+-Denable-x11=false \
+-Denable-docs=false \
+-Denable-wayland=true;
+ninja -C /C/BUILD-LIBXKBCOMMON;
+DESTDIR=/mnt ninja -C /C/BUILD-LIBXKBCOMMON install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
