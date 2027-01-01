@@ -272,6 +272,18 @@ make -C /C/BUILD-GLSLANG;
 make -C /C/BUILD-GLSLANG install;
 
 
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-WAYLANDPROTOCOLS,BUILD-WAYLANDPROTOCOLS};
+git clone https://gitlab.freedesktop.org/wayland/wayland-protocols.git /C/CODIGOFONTE-WAYLANDPROTOCOLS;
+meson setup /C/BUILD-WAYLANDPROTOCOLS /C/CODIGOFONTE-WAYLANDPROTOCOLS \
+--prefix=/WAYLANDPROTOCOLS \
+--buildtype=release \
+-Dtests=false
+ninja -C /C/BUILD-WAYLANDPROTOCOLS;
+DESTDIR=/ ninja -C /C/BUILD-WAYLANDPROTOCOLS install;
+
+
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
 env -C /C/gcc-16.2.0 ./configure \
