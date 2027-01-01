@@ -347,6 +347,7 @@ meson setup /C/BUILD-WAYLAND /C/CODIGOFONTE-WAYLAND \
 --prefix=/usr \
 --buildtype=release \
 -Ddocumentation=false \
+-Ddtd_validation=false \
 -Dtests=false;
 ninja -C /C/BUILD-WAYLAND;
 DESTDIR=/mnt ninja -C /C/BUILD-WAYLAND install;
