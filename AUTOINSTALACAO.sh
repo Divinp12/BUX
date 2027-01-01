@@ -320,7 +320,7 @@ BAIXAR https://busybox.net/downloads/busybox-1.38.0.tar.bz2;
 make -C /C/busybox-1.38.0 defconfig;
 make -C /C/busybox-1.38.0 oldconfig;
 make -C /C/busybox-1.38.0;
-make -C /C/busybox-1.38.0 HOSTCC=cc LDFLAGS="-static" CONFIG_PREFIX=/mnt install;
+make -C /C/busybox-1.38.0 HOSTCC=cc LDFLAGS="-static" CONFIG_PREFIX=/mnt/BUSYBOX install;
 
 
 umount -R /C || true;
