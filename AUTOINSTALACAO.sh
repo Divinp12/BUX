@@ -352,7 +352,7 @@ DESTDIR=/mnt ninja -C /C/BUILD-WAYLAND install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-MESA,BUILD-MESA};
-git clone https://gitlab.freedesktop.org/mesa/mesa.git /C/CODIGOFONTE-MESA;
+git clone --depth=1 https://gitlab.freedesktop.org/mesa/mesa.git /C/CODIGOFONTE-MESA;
 meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 --prefix=/MESA \
 --buildtype=release \
