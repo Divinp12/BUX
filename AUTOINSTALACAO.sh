@@ -325,6 +325,20 @@ make -C /C/busybox-1.38.0 HOSTCC=cc LDFLAGS="-static" CONFIG_PREFIX=/mnt install
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-WAYLAND,BUILD-WAYLAND};
+git clone https://gitlab.freedesktop.org/wayland/wayland.git /C/CODIGOFONTE-WAYLAND;
+meson setup /C/BUILD-WAYLAND /C/CODIGOFONTE-WAYLAND \
+--prefix=/usr \
+--buildtype=release \
+-Ddocumentation=false \
+-Ddtd_validation=false \
+-Dtests=false;
+ninja -C /C/BUILD-WAYLAND;
+DESTDIR=/mnt ninja -C /C/BUILD-WAYLAND install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-MESA,BUILD-MESA};
 git clone https://gitlab.freedesktop.org/mesa/mesa.git /C/CODIGOFONTE-MESA;
 meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
@@ -341,16 +355,16 @@ DESTDIR=/mnt ninja -C /C/BUILD-MESA install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
-mkdir -p /C/{CODIGOFONTE-WAYLAND,BUILD-WAYLAND};
-git clone https://gitlab.freedesktop.org/wayland/wayland.git /C/CODIGOFONTE-WAYLAND;
-meson setup /C/BUILD-WAYLAND /C/CODIGOFONTE-WAYLAND \
+mkdir -p /C/{CODIGOFONTE-LIBDRM,BUILD-LIBDRM};
+git clone https://gitlab.freedesktop.org/mesa/drm.git /C/CODIGOFONTE-LIBDRM;
+meson setup /C/BUILD-LIBDRM /C/CODIGOFONTE-LIBDRM \
 --prefix=/usr \
 --buildtype=release \
--Ddocumentation=false \
--Ddtd_validation=false \
--Dtests=false;
-ninja -C /C/BUILD-WAYLAND;
-DESTDIR=/mnt ninja -C /C/BUILD-WAYLAND install;
+-Dtests=false \
+-Dudev=true \
+-Dvalgrind=disabled;
+ninja -C /C/BUILD-LIBDRM;
+DESTDIR=/mnt ninja -C /C/BUILD-LIBDRM install;
 
 
 umount -R /C || true;
