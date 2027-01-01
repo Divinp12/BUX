@@ -284,17 +284,6 @@ ninja -C /C/BUILD-WAYLANDPROTOCOLS;
 DESTDIR=/ ninja -C /C/BUILD-WAYLANDPROTOCOLS install;
 
 
-umount -R /C || true;
-mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
-mkdir -p /C/{CODIGOFONTE-VULKANHEADERS,BUILD-VULKANHEADERS};
-git clone https://github.com/KhronosGroup/Vulkan-Headers.git /C/CODIGOFONTE-VULKANHEADERS;
-cmake S /C/CODIGOFONTE-VULKANHEADERS -B /C/BUILD-VULKANHEADERS \
--DCMAKE_BUILD_TYPE=Release \
--DCMAKE_INSTALL_PREFIX=/VULKANHEADERS;
-make -C /C/BUILD-VULKANHEADERS;
-make -C /C/BUILD-VULKANHEADERS DESTDIR=/ install;
-
-
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
 env -C /C/gcc-16.2.0 ./configure \
@@ -374,6 +363,34 @@ meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 -Denable-glcpp-tests=false;
 ninja -C /C/BUILD-MESA;
 DESTDIR=/mnt ninja -C /C/BUILD-MESA install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-VULKANHEADERS,BUILD-VULKANHEADERS};
+git clone https://github.com/KhronosGroup/Vulkan-Headers.git /C/CODIGOFONTE-VULKANHEADERS;
+cmake S /C/CODIGOFONTE-VULKANHEADERS -B /C/BUILD-VULKANHEADERS \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_INSTALL_PREFIX=/VULKANHEADERS;
+make -C /C/BUILD-VULKANHEADERS;
+make -C /C/BUILD-VULKANHEADERS DESTDIR=/mnt install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-VULKANLOADER,BUILD-VULKANLOADER};
+git clone https://github.com/KhronosGroup/Vulkan-Loader.git /C/CODIGOFONTE-VULKANLOADER;
+cmake S /C/CODIGOFONTE-VULKANLOADER -B /C/BUILD-VULKANLOADER \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_INSTALL_PREFIX=/VULKANLOADER \
+-DCMAKE_INSTALL_LIBDIR=lib/x86_64-linux-gnu \
+-DVULKAN_HEADERS_INSTALL_DIR=/VULKANHEADERS \
+-DBUILD_TESTS=OFF \
+-DBUILD_WSI_XCB_SUPPORT=OFF \
+-DBUILD_WSI_XLIB_SUPPORT=OFF \
+-DBUILD_WSI_WAYLAND_SUPPORT=ON;
+make -C /C/BUILD-VULKANLOADER;
+make -C /C/BUILD-VULKANLOADER DESTDIR=/mnt install;
 
 
 umount -R /C || true;
