@@ -360,6 +360,7 @@ meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 -Dglx=disabled \
 -Dbuild-tests=false \
 -Dzlib=disabled \
+-Dgbm=enabled \
 -Denable-glcpp-tests=false;
 ninja -C /C/BUILD-MESA;
 DESTDIR=/mnt ninja -C /C/BUILD-MESA install;
