@@ -376,7 +376,7 @@ meson setup /C/BUILD-LIBXKBCOMMON /C/CODIGOFONTE-LIBXKBCOMMON \
 --buildtype=release \
 -Denable-x11=false \
 -Denable-docs=false \
--Denable-wayland=true;
+-Denable-wayland=false;
 ninja -C /C/BUILD-LIBXKBCOMMON;
 DESTDIR=/mnt ninja -C /C/BUILD-LIBXKBCOMMON install;
 
