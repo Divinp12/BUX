@@ -261,7 +261,7 @@ make -C /C/binutils-2.45 install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-GLSLANG,BUILD-GLSLANG};
-git clone https://github.com/KhronosGroup/glslang.git /C/CODIGOFONTE-GLSLANG;
+git clone --depth=1 https://github.com/KhronosGroup/glslang.git /C/CODIGOFONTE-GLSLANG;
 cmake -S /C/CODIGOFONTE-GLSLANG -B /C/BUILD-GLSLANG \
 -G "Unix Makefiles" \
 -DCMAKE_BUILD_TYPE=Release \
@@ -275,7 +275,7 @@ make -C /C/BUILD-GLSLANG install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WAYLANDPROTOCOLS,BUILD-WAYLANDPROTOCOLS};
-git clone https://gitlab.freedesktop.org/wayland/wayland-protocols.git /C/CODIGOFONTE-WAYLANDPROTOCOLS;
+git clone --depth=1 https://gitlab.freedesktop.org/wayland/wayland-protocols.git /C/CODIGOFONTE-WAYLANDPROTOCOLS;
 meson setup /C/BUILD-WAYLANDPROTOCOLS /C/CODIGOFONTE-WAYLANDPROTOCOLS \
 --prefix=/WAYLANDPROTOCOLS \
 --buildtype=release \
@@ -338,7 +338,7 @@ make -C /C/busybox-1.38.0 HOSTCC=cc LDFLAGS="-static" CONFIG_PREFIX=/mnt/BUSYBOX
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WAYLAND,BUILD-WAYLAND};
-git clone https://gitlab.freedesktop.org/wayland/wayland.git /C/CODIGOFONTE-WAYLAND;
+git clone --depth=1 https://gitlab.freedesktop.org/wayland/wayland.git /C/CODIGOFONTE-WAYLAND;
 meson setup /C/BUILD-WAYLAND /C/CODIGOFONTE-WAYLAND \
 --prefix=/WAYLAND \
 --buildtype=release \
@@ -369,7 +369,7 @@ DESTDIR=/mnt ninja -C /C/BUILD-MESA install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-VULKANHEADERS,BUILD-VULKANHEADERS};
-git clone https://github.com/KhronosGroup/Vulkan-Headers.git /C/CODIGOFONTE-VULKANHEADERS;
+git clone --depth=1 https://github.com/KhronosGroup/Vulkan-Headers.git /C/CODIGOFONTE-VULKANHEADERS;
 cmake S /C/CODIGOFONTE-VULKANHEADERS -B /C/BUILD-VULKANHEADERS \
 -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_INSTALL_PREFIX=/VULKANHEADERS;
@@ -380,7 +380,7 @@ make -C /C/BUILD-VULKANHEADERS DESTDIR=/mnt install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-VULKANLOADER,BUILD-VULKANLOADER};
-git clone https://github.com/KhronosGroup/Vulkan-Loader.git /C/CODIGOFONTE-VULKANLOADER;
+git clone --depth=1 https://github.com/KhronosGroup/Vulkan-Loader.git /C/CODIGOFONTE-VULKANLOADER;
 cmake S /C/CODIGOFONTE-VULKANLOADER -B /C/BUILD-VULKANLOADER \
 -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_INSTALL_PREFIX=/VULKANLOADER \
@@ -397,7 +397,7 @@ make -C /C/BUILD-VULKANLOADER DESTDIR=/mnt install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-LIBDRM,BUILD-LIBDRM};
-git clone https://gitlab.freedesktop.org/mesa/drm.git /C/CODIGOFONTE-LIBDRM;
+git clone --depth=1 https://gitlab.freedesktop.org/mesa/drm.git /C/CODIGOFONTE-LIBDRM;
 meson setup /C/BUILD-LIBDRM /C/CODIGOFONTE-LIBDRM \
 --prefix=/LIBDRM \
 --buildtype=release \
@@ -411,7 +411,7 @@ DESTDIR=/mnt ninja -C /C/BUILD-LIBDRM install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-LIBXKBCOMMON,BUILD-LIBXKBCOMMON};
-git clone https://github.com/xkbcommon/libxkbcommon.git /C/CODIGOFONTE-LIBXKBCOMMON;
+git clone --depth=1 https://github.com/xkbcommon/libxkbcommon.git /C/CODIGOFONTE-LIBXKBCOMMON;
 meson setup /C/BUILD-LIBXKBCOMMON /C/CODIGOFONTE-LIBXKBCOMMON \
 --prefix=/LIBXKBCOMMON \
 --buildtype=release \
@@ -426,7 +426,7 @@ DESTDIR=/mnt ninja -C /C/BUILD-LIBXKBCOMMON install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-PIXMAN,BUILD-PIXMAN};
-git clone https://gitlab.freedesktop.org/pixman/pixman.git /C/CODIGOFONTE-PIXMAN;
+git clone --depth=1 https://gitlab.freedesktop.org/pixman/pixman.git /C/CODIGOFONTE-PIXMAN;
 meson setup /C/BUILD-PIXMAN /C/CODIGOFONTE-PIXMAN \
 --prefix=/PIXMAN \
 --buildtype=release \
@@ -440,7 +440,7 @@ DESTDIR=/mnt ninja -C /C/BUILD-PIXMAN install;
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
-git clone https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
+git clone --depth=1 https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
 --prefix=/WLROOTS \
 --buildtype=release \
