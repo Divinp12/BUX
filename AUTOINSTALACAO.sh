@@ -284,6 +284,17 @@ ninja -C /C/BUILD-WAYLANDPROTOCOLS;
 DESTDIR=/ ninja -C /C/BUILD-WAYLANDPROTOCOLS install;
 
 
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-VULKANHEADERS,BUILD-VULKANHEADERS};
+git clone https://github.com/KhronosGroup/Vulkan-Headers.git /C/CODIGOFONTE-VULKANHEADERS;
+cmake S /C/CODIGOFONTE-VULKANHEADERS -B /C/BUILD-VULKANHEADERS \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_INSTALL_PREFIX=/VULKANHEADERS;
+make -C /C/BUILD-VULKANHEADERS;
+make -C /C/BUILD-VULKANHEADERS install;
+
+
 BAIXAR https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz;
 env -C /C/gcc-16.2.0 ./contrib/download_prerequisites;
 env -C /C/gcc-16.2.0 ./configure \
