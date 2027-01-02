@@ -449,9 +449,9 @@ meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
 -Dxwayland=disabled \
 -Dxcb-errors=disabled \
 -Drenderers=vulkan \
--Dbackends=drm,libinput \
+-Dbackends=wayland,libinput \
 -Dallocators=gbm \
--Dsession=enabled \
+-Dsession=disabled \
 -Dlibliftoff=disabled;
 ninja -C /C/BUILD-WLROOTS;
 DESTDIR=/mnt ninja -C /C/BUILD-WLROOTS install;
