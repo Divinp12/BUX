@@ -440,6 +440,58 @@ DESTDIR=/mnt ninja -C /C/BUILD-PIXMAN install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-SEATD,BUILD-SEATD};
+git clone --depth=1 https://github.com/kennylevinsen/seatd.git /C/CODIGOFONTE-SEATD;
+meson setup /C/BUILD-SEATD /C/CODIGOFONTE-SEATD \
+--prefix=/SEATD \
+--buildtype=release \
+-Dlibseat-seatd=enabled \
+-Dlibseat-builtin=disabled \
+-Dlibseat-logind=disabled \
+-Dserver=enabled \
+-Dman-pages=disabled \
+-Dexamples=disabled;
+ninja -C /C/BUILD-SEATD;
+DESTDIR=/mnt ninja -C /C/BUILD-SEATD install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/EUDEV;
+git clone --depth=1 https://github.com/eudev-project/eudev.git /C/EUDEV;
+env -C /C/EUDEV ./autogen.shg
+env -C /C/EUDEV ./configure \
+--prefix=/EUDEV \
+--disable-manpages \
+--disable-introspection \
+--disable-gtk-doc \
+--disable-programs \
+--disable-hwdb \
+--disable-blkid \
+--disable-selinux \
+--disable-kmod \
+--disable-mtd_probe;
+make -C /C/EUDEV;
+make -C /C/EUDEV DESTDIR=/mnt install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-LIBINPUT,BUILD-LIBINPUT};
+git clone --depth=1 https://gitlab.freedesktop.org/libinput/libinput.git /C/CODIGOFONTE-LIBINPUT;
+meson setup /C/BUILD-LIBINPUT /C/CODIGOFONTE-LIBINPUT \
+--prefix=/LIBINPUT \
+--buildtype=release \
+-Ddocumentation=false \
+-Dtests=false \
+-Ddebug-gui=false \
+-Dlibwacom=false;
+ninja -C /C/BUILD-LIBINPUT;
+DESTDIR=/mnt ninja -C /C/BUILD-LIBINPUT install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone --depth=1 https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
