@@ -360,6 +360,7 @@ meson setup /C/BUILD-MESA /C/CODIGOFONTE-MESA \
 -Dglx=disabled \
 -Dbuild-tests=false \
 -Dzlib=disabled \
+-Dshader-cache=disabled \
 -Dgbm=enabled \
 -Denable-glcpp-tests=false;
 ninja -C /C/BUILD-MESA;
