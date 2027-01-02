@@ -484,8 +484,8 @@ meson setup /C/BUILD-EVDEV /C/CODIGOFONTE-EVDEV \
 --buildtype=release \
 -Dtests=disabled \
 -Ddocumentation=disabled;
-ninja -C /C/BUILD-EVDEV
-DESTDIR=/mnt ninja -C /C/BUILD-EVDEV install
+ninja -C /C/BUILD-EVDEV;
+DESTDIR=/mnt ninja -C /C/BUILD-EVDEV install;
 
 
 umount -R /C || true;
