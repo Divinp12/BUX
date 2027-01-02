@@ -506,6 +506,18 @@ DESTDIR=/mnt ninja -C /C/BUILD-LIBINPUT install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/HWDATA;
+git clone --depth=1 https://github.com/vcrhonek/hwdata.git /C/HWDATA;
+env -C /C/HWDATA ./configure \
+--prefix=/HWDATA \
+--datadir=/HWDATA/share \
+--disable-blacklist;
+make -C /C/HWDATA;
+make -C /C/HWDATA DESTDIR=/mnt install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone --depth=1 https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
