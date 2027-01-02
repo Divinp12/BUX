@@ -518,6 +518,19 @@ make -C /C/HWDATA DESTDIR=/mnt install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-DISPLAYINFO,BUILD-DISPLAYINFO};
+git clone --depth=1 https://gitlab.freedesktop.org/emersion/libdisplay-info.git /C/CODIGOFONTE-DISPLAYINFO;
+meson setup /C/BUILD-DISPLAYINFO /C/CODIGOFONTE-DISPLAYINFO \
+--prefix=/DISPLAYINFO \
+--buildtype=release \
+-Dtests=false \
+-Dpnp-ids=enabled;
+ninja -C /C/BUILD-DISPLAYINFO;
+DESTDIR=/mnt ninja -C /C/BUILD-DISPLAYINFO install;
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-WLROOTS,BUILD-WLROOTS};
 git clone --depth=1 https://gitlab.freedesktop.org/wlroots/wlroots.git /C/CODIGOFONTE-WLROOTS;
 meson setup /C/BUILD-WLROOTS /C/CODIGOFONTE-WLROOTS \
