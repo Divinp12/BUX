@@ -477,6 +477,19 @@ make -C /C/EUDEV DESTDIR=/mnt install;
 
 umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
+mkdir -p /C/{CODIGOFONTE-EVDEV,BUILD-EVDEV};
+git clone --depth=1 https://gitlab.freedesktop.org/libevdev/libevdev.git /C/CODIGOFONTE-EVDEV;
+meson setup /C/BUILD-EVDEV /C/CODIGOFONTE-EVDEV \
+--prefix=/EVDEV \
+--buildtype=release \
+-Dtests=disabled \
+-Ddocumentation=disabled;
+ninja -C /C/BUILD-EVDEV
+DESTDIR=/mnt ninja -C /C/BUILD-EVDEV install
+
+
+umount -R /C || true;
+mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/{CODIGOFONTE-LIBINPUT,BUILD-LIBINPUT};
 git clone --depth=1 https://gitlab.freedesktop.org/libinput/libinput.git /C/CODIGOFONTE-LIBINPUT;
 meson setup /C/BUILD-LIBINPUT /C/CODIGOFONTE-LIBINPUT \
