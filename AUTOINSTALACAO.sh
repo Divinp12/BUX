@@ -522,9 +522,7 @@ mkdir -p /C/{CODIGOFONTE-DISPLAYINFO,BUILD-DISPLAYINFO};
 git clone --depth=1 https://gitlab.freedesktop.org/emersion/libdisplay-info.git /C/CODIGOFONTE-DISPLAYINFO;
 meson setup /C/BUILD-DISPLAYINFO /C/CODIGOFONTE-DISPLAYINFO \
 --prefix=/DISPLAYINFO \
---buildtype=release \
--Dtests=false \
--Dpnp-ids=enabled;
+--buildtype=release;
 ninja -C /C/BUILD-DISPLAYINFO;
 DESTDIR=/mnt ninja -C /C/BUILD-DISPLAYINFO install;
 
