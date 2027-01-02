@@ -459,7 +459,7 @@ umount -R /C || true;
 mount --mkdir -t tmpfs -o defaults,nosuid,nodev,noatime,mode=1777,size=100% tmpfs /C;
 mkdir -p /C/EUDEV;
 git clone --depth=1 https://github.com/eudev-project/eudev.git /C/EUDEV;
-env -C /C/EUDEV ./autogen.shg
+env -C /C/EUDEV ./autogen.sh;
 env -C /C/EUDEV ./configure \
 --prefix=/EUDEV \
 --disable-manpages \
