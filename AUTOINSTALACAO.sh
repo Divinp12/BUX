@@ -498,7 +498,7 @@ meson setup /C/BUILD-LIBINPUT /C/CODIGOFONTE-LIBINPUT \
 -Ddocumentation=false \
 -Dtests=false \
 -Ddebug-gui=false \
--Dmtdev=disabled \
+-Dmtdev=false \
 -Dlibwacom=false;
 ninja -C /C/BUILD-LIBINPUT;
 DESTDIR=/mnt ninja -C /C/BUILD-LIBINPUT install;
